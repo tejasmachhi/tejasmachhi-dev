@@ -400,119 +400,102 @@ $modal-border: rgba(99, 102, 241, 0.25);
       }
 
       .main-role-bullets {
-        margin-bottom: 12px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    // Key Enterprise Projects Section (Standalone)
+    .cv-projects-container {
+      margin-top: 10px;
+
+      &.standalone {
+        margin-top: 10px;
+        padding-top: 0;
+        border-top: none;
       }
 
-      // Moltech Key Enterprise Projects Section
-      .cv-projects-container {
-        margin-top: 14px;
-        padding-top: 14px;
-        border-top: 1px dashed #cbd5e1;
+      .cv-project-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 3.5px solid #4f46e5;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        transition: all 0.2s ease;
 
-        .projects-section-header {
+        &:hover {
+          background: #f1f5f9;
+          border-color: #cbd5e1;
+          border-left-color: #4338ca;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .project-card-head {
           display: flex;
           align-items: center;
+          justify-content: space-between;
+          margin-bottom: 6px;
+          flex-wrap: wrap;
           gap: 6px;
-          margin-bottom: 12px;
 
-          svg {
-            color: #4f46e5;
-            font-size: 17px;
+          .project-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .project-badge {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background: #eef2ff;
+              color: #4f46e5;
+              font-weight: 700;
+              font-size: 10px;
+              padding: 1px 6px;
+              border-radius: 4px;
+              border: 1px solid rgba(99, 102, 241, 0.25);
+            }
+
+            .project-title {
+              margin: 0;
+              font-size: 12.5px !important;
+              font-weight: 700 !important;
+              color: #0f172a !important;
+            }
           }
 
-          h5 {
-            margin: 0;
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #0f172a;
+          .project-type-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #64748b;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 12px;
+            letter-spacing: 0.3px;
           }
         }
 
-        .cv-project-card {
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
-          border-left: 3.5px solid #4f46e5;
-          border-radius: 6px;
-          padding: 10px 14px;
-          margin-bottom: 12px;
-          transition: all 0.2s ease;
+        .bullet-list {
+          margin: 0 !important;
+          padding-left: 16px !important;
 
-          &:hover {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-            border-left-color: #4338ca;
-          }
+          li {
+            font-size: 11.5px !important;
+            line-height: 1.45 !important;
+            color: #334155 !important;
+            margin-bottom: 2.5px !important;
 
-          &:last-child {
-            margin-bottom: 0;
-          }
-
-          .project-card-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 6px;
-            flex-wrap: wrap;
-            gap: 6px;
-
-            .project-title-wrap {
-              display: flex;
-              align-items: center;
-              gap: 8px;
-
-              .project-badge {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                background: #eef2ff;
-                color: #4f46e5;
-                font-weight: 700;
-                font-size: 10px;
-                padding: 1px 6px;
-                border-radius: 4px;
-                border: 1px solid rgba(99, 102, 241, 0.25);
-              }
-
-              .project-title {
-                margin: 0;
-                font-size: 12.5px !important;
-                font-weight: 700 !important;
-                color: #0f172a !important;
-              }
+            strong {
+              color: #0f172a !important;
+              font-weight: 650;
             }
 
-            .project-type-tag {
-              font-size: 10.5px;
-              font-weight: 600;
-              color: #64748b;
-              background: #ffffff;
-              border: 1px solid #e2e8f0;
-              padding: 2px 8px;
-              border-radius: 12px;
-              letter-spacing: 0.3px;
-            }
-          }
-
-          .bullet-list {
-            margin: 0 !important;
-            padding-left: 16px !important;
-
-            li {
-              font-size: 11.5px !important;
-              line-height: 1.45 !important;
-              color: #334155 !important;
-              margin-bottom: 2.5px !important;
-
-              strong {
-                color: #0f172a !important;
-                font-weight: 650;
-              }
-
-              &:last-child {
-                margin-bottom: 0 !important;
-              }
+            &:last-child {
+              margin-bottom: 0 !important;
             }
           }
         }
@@ -627,7 +610,7 @@ $modal-border: rgba(99, 102, 241, 0.25);
   .no-print,
   .resume-modal-header,
   .resume-modal-footer,
-  header,
+  header:not(.resume-sheet-header),
   footer,
   main,
   #header,
@@ -705,6 +688,10 @@ $modal-border: rgba(99, 102, 241, 0.25);
     page-break-inside: auto !important;
     break-inside: auto !important;
 
+    .resume-sheet-header {
+      display: block !important;
+    }
+
     // Ensure all SVGs and icons remain crisp and visible
     svg {
       display: inline-block !important;
@@ -732,16 +719,17 @@ $modal-border: rgba(99, 102, 241, 0.25);
       page-break-inside: auto !important;
     }
 
-    // Keep project cards completely intact without splitting bullets across pages
-    .cv-project-card {
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-    }
-
-    // Keep each internship and education card intact
-    .resume-card-item:not(:has(.cv-projects-container)) {
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
+    // Allow project cards, experience cards, and bullet lists to flow smoothly across pages to eliminate blank gaps
+    .cv-project-card,
+    .resume-card-item,
+    .cv-projects-container,
+    .bullet-list,
+    ul,
+    ol {
+      break-inside: auto !important;
+      page-break-inside: auto !important;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
 
     // Keep individual bullets from breaking in half
