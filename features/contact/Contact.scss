@@ -103,6 +103,10 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     }
   }
 
+  > .container {
+    padding: 60px 0 80px;
+  }
+
   .container {
     width: calc(100% - 64px);
     max-width: 1400px;
@@ -113,10 +117,6 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 
     @media (max-width: 768px) {
       width: calc(100% - 32px);
-    }
-
-    &:not(.contact-hero .container) {
-      padding: 60px 0 80px;
     }
 
     .section-header {
@@ -166,7 +166,13 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
       gap: 80px;
       align-items: start;
 
+      @media (max-width: 1200px) {
+        gap: 48px;
+      }
+
       .contact-info {
+        min-width: 0;
+
         .info-header {
           margin-bottom: 40px;
 
@@ -207,6 +213,8 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            text-decoration: none;
+            color: inherit;
 
             @media (max-width: 768px) {
               padding: 20px;
@@ -293,6 +301,7 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
                 font-size: 16px;
                 margin: 0 0 4px 0;
                 font-weight: 500;
+                overflow-wrap: anywhere;
 
                 @media (max-width: 768px) {
                   font-size: 15px;
@@ -374,6 +383,8 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
       }
 
       .contact-form-container {
+        min-width: 0;
+
         .form-header {
           margin-bottom: 32px;
 
@@ -440,6 +451,7 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
                 outline: none;
                 border-color: $accent;
                 background-color: rgba(79, 70, 229, 0.02);
+                box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
               }
 
               &::placeholder {
@@ -452,25 +464,9 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
               min-height: 140px;
             }
 
-            .input-border {
-              position: absolute;
-              bottom: 0;
-              left: 0;
-              right: 0;
-              height: 2px;
-              background: $gradient;
-              transform: scaleX(0);
-              transition: transform 0.3s ease;
-              transform-origin: left;
-            }
-
             &.focused {
               label {
                 color: $accent;
-              }
-
-              .input-border {
-                transform: scaleX(1);
               }
             }
           }
@@ -496,6 +492,7 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
               gap: 8px;
 
               &:hover:not(:disabled) {
+                background: $gradient;
                 transform: translateY(-2px);
                 box-shadow: 0 12px 40px rgba(79, 70, 229, 0.25);
               }
@@ -521,16 +518,14 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
             }
           }
 
+          .error-message,
           .success-message {
             display: flex;
             align-items: center;
             gap: 16px;
             margin-top: 24px;
             padding: 20px;
-            background: rgba(16, 185, 129, 0.1);
-            color: $success;
             border-radius: 12px;
-            border: 1px solid rgba(16, 185, 129, 0.2);
 
             svg {
               width: 24px;
@@ -552,6 +547,18 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
                 opacity: 0.9;
               }
             }
+          }
+
+          .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+          }
+
+          .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            color: $success;
+            border: 1px solid rgba(16, 185, 129, 0.2);
           }
         }
       }
@@ -577,9 +584,11 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
       }
     }
 
-    .container {
-      padding: 60px 16px;
+    > .container {
+      padding: 48px 0 64px;
+    }
 
+    .container {
       .section-header {
         margin-bottom: 60px;
 

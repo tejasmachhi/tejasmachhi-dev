@@ -10,9 +10,11 @@ export default function Button({
   iconPosition = 'right',
   type = 'button',
   target = '_blank',
-  rel = 'noopener noreferrer'
+  rel = 'noopener noreferrer',
+  className = '',
+  disabled = false
 }) {
-  const buttonClass = `btn btn-${variant}`;
+  const buttonClass = `btn btn-${variant}${className ? ` ${className}` : ''}`;
   const iconElement = icon ? <IconComponent icon={icon} /> : null;
   
   const content = iconPosition === 'left' 
@@ -37,6 +39,7 @@ export default function Button({
       type={type}
       className={buttonClass}
       onClick={onClick}
+      disabled={disabled}
     >
       {content}
     </button>

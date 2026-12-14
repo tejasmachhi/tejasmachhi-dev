@@ -55,7 +55,7 @@ PROFESSIONAL HEADLINE
 Frontend UI & UI/UX Developer
 
 PROFESSIONAL SUMMARY
-Creative and detail-oriented Frontend UI & UI/UX Developer with ~1+ year of professional experience building responsive, user-centered web applications, complex enterprise data management platforms, and fluid digital interfaces. Highly versatile across modern frontend ecosystems—expert at turning complex Figma mockups into production-ready React.js and Next.js applications, customizing enterprise UI libraries (PrimeReact, Tailwind CSS), and architecting modular SCSS design systems. Proven track record at Moltech Solution Pvt Ltd across 7+ core domains including Order Management Systems, HRMS portals, e-commerce templates, and dynamic business websites. Proficient in AI-augmented engineering (ChatGPT, Google Antigravity) for rapid R&D, prompt engineering, and UI component documentation. Passionate about pixel-perfection, data grids, maintainable CSS architecture, and delivering flawless user experiences.
+Creative and detail-oriented Frontend UI & UI/UX Developer with ~1+ year of professional experience building responsive, user-centered web applications, complex enterprise data management platforms, and fluid digital interfaces. Highly versatile across modern frontend ecosystems—expert at turning complex Figma mockups into production-ready React.js and Next.js applications, customizing enterprise UI libraries (PrimeReact, Tailwind CSS, Framer Motion), and architecting modular SCSS design systems. Proven track record at Moltech Solution Pvt Ltd across 7+ core domains including Order Management Systems, HRMS portals, e-commerce templates, and dynamic business websites. Proficient in AI-augmented engineering (ChatGPT, Google Antigravity) for rapid R&D, prompt engineering, and UI component documentation. Passionate about pixel-perfection, data grids, maintainable CSS architecture, and delivering flawless user experiences.
 
 CORE UI/UX & FRONTEND CONTRIBUTIONS
 - UI/UX design implementation and frontend development
@@ -75,7 +75,7 @@ CORE UI/UX & FRONTEND CONTRIBUTIONS
 - UI validation and testing before final delivery
 
 TECHNICAL SKILLS
-- Frontend & Modern UI: React.js, Next.js, JavaScript (ES6+), HTML5, CSS3, SCSS / Sass, Tailwind CSS, PrimeReact, Bootstrap 5, jQuery, Responsive Web Design, Framer Motion (Basic Awareness)
+- Frontend & Modern UI: React.js, Next.js, JavaScript (ES6+), HTML5, CSS3, SCSS / Sass, Tailwind CSS, PrimeReact, Framer Motion, Bootstrap 5, jQuery, Responsive Web Design
 - UI/UX & Creative Design: UI/UX Design, Figma, Canva, Design Systems, Visual Hierarchy, Spacing & Layout, Micro-Interactions, PSD / Figma to Pixel-Perfect Code
 - Enterprise Data & UI Controls: Complex Data Grids & Tables, Custom Filters, Modals & Dialogs, Steppers, Multi-step Forms, Color Palette & Theme Systems
 - AI Tools & Modern R&D: ChatGPT, Google Antigravity, Advanced Prompt Engineering, Technical & Component Documentation
@@ -87,7 +87,7 @@ Frontend Web Developer (UI/UX Focus)
 Moltech Solution Pvt Ltd | Ahmedabad, Gujarat | May 2025 – Present
 - Engineered responsive web applications and enterprise admin dashboards using React.js, Next.js, and PrimeReact, with the flexibility to adopt modern tech stacks and UI frameworks as required.
 - Transformed complex Figma mockups and creative concepts into pixel-perfect, accessible, and responsive components across mobile, tablet, and desktop breakpoints.
-- Implemented engaging micro-interactions, CSS animations, and smooth UI transitions for enhanced user experience.
+- Implemented engaging micro-interactions and smooth UI transitions utilizing modern styling and Framer Motion patterns for enhanced user experience.
 - Customized enterprise UI component libraries (complex data tables, filter toolbars, dialog modals, and multi-step form flows) according to design tokens.
 - Leveraged modern AI tools (Google Antigravity, ChatGPT) and prompt engineering for rapid R&D, exploring creative UI patterns, and speeding up component development.
 - Authored clear technical and UI component documentation to facilitate seamless design handoffs and cross-functional team collaboration.
@@ -204,8 +204,8 @@ LANGUAGES & INTERESTS
 
   return (
     <div className="resume-modal-overlay" onClick={handleClose}>
-      <div 
-        className="resume-modal-container" 
+      <div
+        className="resume-modal-container"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -219,9 +219,9 @@ LANGUAGES & INTERESTS
           </div>
 
           <div className="header-actions">
-            <button 
-              type="button" 
-              className="action-btn action-copy" 
+            <button
+              type="button"
+              className="action-btn action-copy"
               onClick={handleCopyText}
               title="Copy resume text to clipboard"
             >
@@ -229,9 +229,9 @@ LANGUAGES & INTERESTS
               <span>{copied ? 'Copied!' : 'Copy Text'}</span>
             </button>
 
-            <button 
-              type="button" 
-              className="action-btn action-pdf" 
+            <button
+              type="button"
+              className="action-btn action-pdf"
               onClick={handlePrintPdf}
               title="Download / Print as PDF"
             >
@@ -239,9 +239,9 @@ LANGUAGES & INTERESTS
               <span>Download PDF</span>
             </button>
 
-            <button 
-              type="button" 
-              className="close-btn" 
+            <button
+              type="button"
+              className="close-btn"
               onClick={handleClose}
               aria-label="Close Resume Modal"
             >
@@ -286,7 +286,7 @@ LANGUAGES & INTERESTS
             <section className="resume-section">
               <h3 className="section-title">PROFESSIONAL SUMMARY</h3>
               <p className="summary-text">
-                Creative and detail-oriented Frontend UI & UI/UX Developer with ~1+ year of professional experience building responsive, user-centered web applications, complex enterprise data management platforms, and fluid digital interfaces. Highly versatile across modern frontend ecosystems—expert at turning complex Figma mockups into production-ready React.js and Next.js applications, customizing enterprise UI libraries (PrimeReact, Tailwind CSS), and architecting modular SCSS design systems. Proven track record at Moltech Solution Pvt Ltd across 7+ core domains including Order Management Systems, HRMS portals, e-commerce templates, and dynamic business websites. Proficient in AI-augmented engineering (ChatGPT, Google Antigravity) for rapid R&D, prompt engineering, and UI component documentation. Passionate about pixel-perfection, data grids, maintainable CSS architecture, and delivering flawless user experiences.
+                Creative and detail-oriented Frontend UI & UI/UX Developer with ~1+ year of professional experience building responsive, user-centered web applications, complex enterprise data management platforms, and fluid digital interfaces. Highly versatile across modern frontend ecosystems—expert at turning complex Figma mockups into production-ready React.js and Next.js applications, customizing enterprise UI libraries (PrimeReact, Tailwind CSS, Framer Motion), and architecting modular SCSS design systems. Proven track record at Moltech Solution Pvt Ltd across 7+ core domains including Order Management Systems, HRMS portals, e-commerce templates, and dynamic business websites. Proficient in AI-augmented engineering (ChatGPT, Google Antigravity) for rapid R&D, prompt engineering, and UI component documentation. Passionate about pixel-perfection, data grids, maintainable CSS architecture, and delivering flawless user experiences.
               </p>
             </section>
 
@@ -363,7 +363,7 @@ LANGUAGES & INTERESTS
               <div className="skills-grid">
                 <div className="skill-row">
                   <span className="skill-label">Frontend & Modern UI:</span>
-                  <span className="skill-items">React.js, Next.js, JavaScript (ES6+), HTML5, CSS3, SCSS / Sass, Tailwind CSS, PrimeReact, Bootstrap 5, jQuery, Responsive Web Design, Framer Motion (Basic Awareness)</span>
+                  <span className="skill-items">React.js, Next.js, JavaScript (ES6+), HTML5, CSS3, SCSS / Sass, Tailwind CSS, PrimeReact, Framer Motion, Bootstrap 5, jQuery, Responsive Web Design</span>
                 </div>
                 <div className="skill-row">
                   <span className="skill-label">UI/UX & Creative Design:</span>
@@ -404,7 +404,7 @@ LANGUAGES & INTERESTS
                 <ul className="bullet-list main-role-bullets">
                   <li>Engineered responsive web applications and enterprise admin dashboards using React.js, Next.js, and PrimeReact, with the flexibility to adopt modern tech stacks and UI frameworks as required.</li>
                   <li>Transformed complex Figma mockups and creative concepts into pixel-perfect, accessible, and responsive components across mobile, tablet, and desktop breakpoints.</li>
-                  <li>Implemented engaging micro-interactions, CSS animations, and smooth UI transitions for enhanced user experience.</li>
+                  <li>Implemented engaging micro-interactions and smooth UI transitions utilizing modern styling and Framer Motion patterns for enhanced user experience.</li>
                   <li>Customized enterprise UI component libraries (complex data tables, filter toolbars, dialog modals, and multi-step form flows) according to design tokens.</li>
                   <li>Leveraged modern AI tools (Google Antigravity, ChatGPT) and prompt engineering for rapid R&D, exploring creative UI patterns, and speeding up component development.</li>
                   <li>Authored clear technical and UI component documentation to facilitate seamless design handoffs and cross-functional team collaboration.</li>
@@ -665,7 +665,7 @@ LANGUAGES & INTERESTS
                 <div className="skill-row">
                   <span className="skill-label">Personal Details:</span>
                   <span className="skill-items">Date of Birth: 27/10/2000 | Nationality: Indian</span>
-                </div>
+                  Framer Motion                </div>
               </div>
             </section>
           </div>

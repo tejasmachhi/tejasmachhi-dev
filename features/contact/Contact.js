@@ -33,35 +33,43 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !subject || !message) {
+      setSubmitStatus('error');
+      return;
+    }
+
     setIsSubmitting(true);
+    setSubmitStatus('');
 
-    const text = `
-🚀 New Portfolio Inquiry
+    const text = `🚀 New Portfolio Inquiry
 
-Name: ${formData.name}
-Email: ${formData.email}
-Subject: ${formData.subject}
+Name: ${name}
+Email: ${email}
+Subject: ${subject}
 
 Message:
-${formData.message}
-    `;
+${message}`;
 
-    // ⚠ Replace with your real WhatsApp number (no +, no spaces)
     const whatsappNumber = "916353331221";
-
     const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 
-    // Open WhatsApp
-    window.open(whatsappURL, "_blank");
+    const openedWindow = window.open(whatsappURL, "_blank", "noopener,noreferrer");
 
-    // Reset UI
-    setTimeout(() => {
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setIsSubmitting(false);
+    if (!openedWindow) {
+      window.location.href = whatsappURL;
+    }
 
-      setTimeout(() => setSubmitStatus(''), 3000);
-    }, 500);
+    setSubmitStatus('success');
+    setFormData({ name: '', email: '', subject: '', message: '' });
+    setIsSubmitting(false);
+
+    setTimeout(() => setSubmitStatus(''), 4000);
   };
 
   return (
@@ -101,12 +109,12 @@ ${formData.message}
         <div className="contact-content">
           <div className="contact-info">
             <div className="info-header">
-              <h3>Let's Start the Conversation</h3>
+              <h3>Contact Information</h3>
               <p>I'm always excited to work on new projects and hear about new ideas.</p>
             </div>
             
             <div className="contact-methods">
-              <div className="contact-method">
+              <a href="mailto:tejasmachhi2710@gmail.com" className="contact-method">
                 <div className="method-icon">
                   <IconComponent icon="mdi:email" />
                 </div>
@@ -115,9 +123,9 @@ ${formData.message}
                   <p>tejasmachhi2710@gmail.com</p>
                   <span className="method-label">Primary Contact</span>
                 </div>
-              </div>
+              </a>
 
-              <div className="contact-method">
+              <a href="tel:+916353331221" className="contact-method">
                 <div className="method-icon">
                   <IconComponent icon="mdi:phone" />
                 </div>
@@ -126,7 +134,7 @@ ${formData.message}
                   <p>+91 6353331221</p>
                   <span className="method-label">Available 24/7</span>
                 </div>
-              </div>
+              </a>
 
               <div className="contact-method">
                 <div className="method-icon">
@@ -134,7 +142,7 @@ ${formData.message}
                 </div>
                 <div className="method-content">
                   <h4>Location</h4>
-                  <p> Ahemadabad, India</p>
+                  <p>Ahmedabad, India</p>
                   <span className="method-label">Remote Available</span>
                 </div>
               </div>
@@ -149,11 +157,11 @@ ${formData.message}
                 <a href="https://www.linkedin.com/in/tejas-machhi-470388187/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
                   <IconComponent icon="mdi:linkedin" />
                 </a>
-                <a href="#" className="social-link" aria-label="Twitter">
-                  <IconComponent icon="mdi:twitter" />
-                </a>
-                <a href="#" className="social-link" aria-label="Instagram">
+                <a href="https://www.instagram.com/tejas_2710_/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram">
                   <IconComponent icon="mdi:instagram" />
+                </a>
+                <a href="https://wa.me/916353331221" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="WhatsApp">
+                  <IconComponent icon="mdi:whatsapp" />
                 </a>
               </div>
             </div>
@@ -180,7 +188,6 @@ ${formData.message}
                     onBlur={handleBlur}
                     required
                   />
-                  <div className="input-border"></div>
                 </div>
 
                 <div className={`form-group ${focusedField === 'email' ? 'focused' : ''}`}>
@@ -196,7 +203,6 @@ ${formData.message}
                     onBlur={handleBlur}
                     required
                   />
-                  <div className="input-border"></div>
                 </div>
               </div>
 
@@ -213,7 +219,6 @@ ${formData.message}
                   onBlur={handleBlur}
                   required
                 />
-                <div className="input-border"></div>
               </div>
 
               <div className={`form-group ${focusedField === 'message' ? 'focused' : ''}`}>
@@ -229,7 +234,6 @@ ${formData.message}
                   onBlur={handleBlur}
                   required
                 ></textarea>
-                <div className="input-border"></div>
               </div>
 
               <div className="form-actions">
@@ -248,6 +252,16 @@ ${formData.message}
                   <span>You'll be redirected to WhatsApp to send this message</span>
                 </div>
               </div>
+
+              {submitStatus === 'error' && (
+                <div className="error-message">
+                  <IconComponent icon="mdi:alert-circle" />
+                  <div>
+                    <strong>Invalid Input</strong>
+                    <p>Please fill in all fields before sending your message.</p>
+                  </div>
+                </div>
+              )}
 
               {submitStatus === 'success' && (
                 <div className="success-message">
