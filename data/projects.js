@@ -1,23 +1,5 @@
 export const projects = [
   {
-    id: 0,
-    title: "Template Lab — HTML & Doc Viewer",
-    slug: "template-lab",
-    description: "Live HTML email template testing studio and document/PDF viewer with split code editor, Doc/PDF, Email (650px), and Mobile preview modes, zoom controls, and PDF export.",
-    tech: ["Next.js", "React", "HTML/CSS", "Email Templates", "Doc / PDF"],
-    image: "/assets/img/template-lab.png",
-    liveLink: "https://html-template-viewer-eosin.vercel.app/",
-    overview: "Template Lab is a live browser-based studio built for testing HTML email templates, transactional layouts, and printable HTML documents. It pairs a line-numbered HTML source editor with a real-time preview canvas so developers and designers can verify email rendering, document formatting, and responsive breakpoints in one workspace.",
-    features: [
-      "Split-pane live HTML source editor with line numbers, character/line counter, Format HTML, Copy HTML, Reset, and Clear controls",
-      "Three dedicated preview modes: Doc / PDF layout, Email Client (650px fixed-width centered inbox standard), and Mobile viewport",
-      "Interactive preview zoom controls (zoom in/out, percentage display, and reset) with a dotted studio canvas",
-      "Built-in Send Email test workflow, one-click Print, and Save PDF export actions",
-      "Dark and light studio mode toggle for testing templates across themes"
-    ],
-    developmentProcess: "Designed to solve the real workflow pain of testing custom HTML email templates and document/email layouts during frontend delivery. Built with a clean split studio layout, isolated preview rendering, responsive viewport toggles, and print-ready PDF output."
-  },
-  {
     id: 1,
     title: "Unnati Enterprise",
     slug: "unnati-enterprise",
@@ -48,12 +30,12 @@ export const projects = [
   },
   {
     id: 3,
-    title: "Lorem 5-Page",
-    slug: "lorem-5-page",
+    title: "Leaf Tech",
+    slug: "leaf-tech",
     description: "Multi-page responsive website built with Bootstrap framework and jQuery",
     tech: ["HTML", "Bootstrap", "jQuery", "Responsive Design"],
-    image: "/assets/img/lorem-5-page.png",
-    liveLink: "https://lorem-project.example.com",
+    image: "/assets/img/leaf-tech.jpg",
+    liveLink: "https://leaf-tech-two.vercel.app/",
     githubLink: "https://github.com/tejasmachhi/lorem-5-page"
   },
   {
@@ -95,6 +77,24 @@ export const projects = [
     image: "/assets/img/Ai-tools.png",
     liveLink: "https://ai-tools.example.com",
     githubLink: "https://github.com/tejasmachhi/ai-tools"
+  },
+  {
+    id: 8,
+    title: "Template Lab — HTML & Doc Viewer",
+    slug: "template-lab",
+    description: "Live HTML email template testing studio and document/PDF viewer with split code editor, Doc/PDF, Email (650px), and Mobile preview modes, zoom controls, and PDF export.",
+    tech: ["Next.js", "React", "HTML/CSS", "Email Templates", "Doc / PDF"],
+    image: "/assets/img/template-lab.png",
+    liveLink: "https://html-template-viewer-eosin.vercel.app/",
+    overview: "Template Lab is a live browser-based studio built for testing HTML email templates, transactional layouts, and printable HTML documents. It pairs a line-numbered HTML source editor with a real-time preview canvas so developers and designers can verify email rendering, document formatting, and responsive breakpoints in one workspace.",
+    features: [
+      "Split-pane live HTML source editor with line numbers, character/line counter, Format HTML, Copy HTML, Reset, and Clear controls",
+      "Three dedicated preview modes: Doc / PDF layout, Email Client (650px fixed-width centered inbox standard), and Mobile viewport",
+      "Interactive preview zoom controls (zoom in/out, percentage display, and reset) with a dotted studio canvas",
+      "Built-in Send Email test workflow, one-click Print, and Save PDF export actions",
+      "Dark and light studio mode toggle for testing templates across themes"
+    ],
+    developmentProcess: "Designed to solve the real workflow pain of testing custom HTML email templates and document/email layouts during frontend delivery. Built with a clean split studio layout, isolated preview rendering, responsive viewport toggles, and print-ready PDF output."
   }
 ];
 
