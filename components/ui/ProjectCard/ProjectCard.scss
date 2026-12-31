@@ -5,8 +5,8 @@ $accent-hover: #4338ca;
 $text: #374151;
 $text-muted: #64748b;
 $card-bg: #ffffff;
-$border-color: rgba(226, 232, 240, 0.95);
-$border-hover: rgba(99, 102, 241, 0.45);
+$border-color: #94a3b8;
+$border-hover: #4f46e5;
 $light-gray: #f1f5f9;
 
 .project-card {
@@ -16,7 +16,7 @@ $light-gray: #f1f5f9;
   height: 100%;
   background-color: $card-bg;
   border-radius: 16px;
-  border: 1px solid $border-color;
+  border: 1.5px solid $border-color;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
