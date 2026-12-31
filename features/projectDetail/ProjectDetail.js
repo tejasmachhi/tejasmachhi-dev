@@ -86,20 +86,24 @@ export default function ProjectDetail({ slug }) {
             </div>
 
             <div className="project-links">
-              <Button 
-                href={project.liveLink} 
-                variant="primary"
-                icon="mdi:external-link"
-              >
-                View Live Project
-              </Button>
-              <Button 
-                href={project.githubLink} 
-                variant="secondary"
-                icon="mdi:github"
-              >
-                View on GitHub
-              </Button>
+              {project.liveLink && (
+                <Button 
+                  href={project.liveLink} 
+                  variant="primary"
+                  icon="mdi:external-link"
+                >
+                  View Live Project
+                </Button>
+              )}
+              {project.githubLink && (
+                <Button 
+                  href={project.githubLink} 
+                  variant="secondary"
+                  icon="mdi:github"
+                >
+                  View on GitHub
+                </Button>
+              )}
             </div>
           </div>
         </div>

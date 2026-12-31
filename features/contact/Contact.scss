@@ -103,15 +103,10 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     }
   }
 
-  > .container {
-    padding: 60px 0 80px;
-  }
-
   .container {
     width: calc(100% - 64px);
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0;
     position: relative;
     z-index: 1;
 
@@ -121,7 +116,7 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 
     .section-header {
       text-align: center;
-      margin-bottom: 80px;
+      margin-bottom: 64px;
 
       .section-badge {
         display: inline-block;
@@ -564,6 +559,10 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
       }
     }
   }
+
+  > .container {
+    padding: 64px 0 96px;
+  }
 }
 
 // Mobile responsive
@@ -585,7 +584,7 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     }
 
     > .container {
-      padding: 48px 0 64px;
+      padding: 48px 0 72px;
     }
 
     .container {
@@ -851,7 +850,7 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
           color: #f8fafc;
         }
 
-        .social-link {
+        .social-icons .social-link {
           background: #131b2e;
           border-color: rgba(255, 255, 255, 0.1);
           color: #94a3b8;
