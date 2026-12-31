@@ -63,7 +63,7 @@ export const projects = [
     description: "Modern business website with interactive animations and dynamic content",
     tech: ["HTML", "CSS", "JavaScript", "Animations"],
     image: "/assets/img/rocket-media.png",
-    liveLink: "https://rocket-media.example.com",
+    liveLink: "https://rocket-media-demo.vercel.app/",
     githubLink: "https://github.com/tejasmachhi/rocket-media"
   },
   {
@@ -83,7 +83,7 @@ export const projects = [
     description: "E-commerce website with responsive design and modern shopping experience",
     tech: ["HTML", "CSS", "Bootstrap", "E-commerce"],
     image: "/assets/img/blue-berry-p1.png",
-    liveLink: "https://blue-berry.example.com",
+    liveLink: "https://blue-berry-azure.vercel.app/",
     githubLink: "https://github.com/tejasmachhi/blue-berry"
   },
   {
