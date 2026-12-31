@@ -13,38 +13,47 @@ $border-color: rgba(0, 0, 0, 0.08);
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
+  min-height: 48px;
+  padding: 10px 24px;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 500;
+  line-height: 1.2;
   text-decoration: none;
-  border: none;
+  border: 2px solid transparent;
   border-radius: $border-radius;
   cursor: pointer;
   transition: all 0.3s ease;
   text-align: center;
-  justify-content: center;
+  white-space: nowrap;
 
   svg {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
   }
 
-  &-primary {
+  &.btn-primary {
     background-color: $accent;
+    border-color: $accent;
     color: $white;
+    padding: 10px 24px;
 
     &:hover {
       background-color: darken($accent, 10%);
+      border-color: darken($accent, 10%);
       transform: translateY(-2px);
       box-shadow: 0 8px 25px rgba($accent, 0.3);
     }
   }
 
-  &-secondary {
+  &.btn-secondary {
     background-color: transparent;
     color: $primary;
     border: 2px solid $primary;
+    padding: 10px 24px;
 
     &:hover {
       background-color: $primary;
@@ -54,10 +63,11 @@ $border-color: rgba(0, 0, 0, 0.08);
     }
   }
 
-  &-outline {
+  &.btn-outline {
     background-color: transparent;
     color: $accent;
     border: 2px solid $accent;
+    padding: 10px 24px;
 
     &:hover {
       background-color: $accent;
@@ -66,10 +76,10 @@ $border-color: rgba(0, 0, 0, 0.08);
     }
   }
 
-  &-ghost {
+  &.btn-ghost {
     background-color: transparent;
     color: $text;
-    padding: 8px 16px;
+    padding: 10px 16px;
 
     &:hover {
       background-color: rgba($accent, 0.1);
@@ -81,8 +91,15 @@ $border-color: rgba(0, 0, 0, 0.08);
 // Mobile responsive
 @media (max-width: 768px) {
   .btn {
-    padding: 10px 20px;
+    min-height: 42px;
+    padding: 8px 20px;
     font-size: 14px;
+
+    &.btn-primary,
+    &.btn-secondary,
+    &.btn-outline {
+      padding: 8px 20px;
+    }
 
     svg {
       width: 16px;

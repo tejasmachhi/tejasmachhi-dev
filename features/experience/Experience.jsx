@@ -1,19 +1,178 @@
   "use client";
-  import { useState } from "react";
+  import { useEffect, useRef, useState } from "react";
   import IconComponent from "@/components/IconComponent";
-  import { useRouter } from "next/navigation";
   import ExperienceProjectsModal from "./ExperienceProjectsModal";
+  import {
+    motion,
+    useScroll,
+    useSpring,
+  } from "framer-motion";
   import "./Experience.scss";
 
+  function ExperienceBentoCard({
+    exp,
+    index,
+    isActive,
+    cardRef,
+    onSelect,
+    onOpenProjects,
+  }) {
+    const formatNum = (num) => String(num + 1).padStart(2, "0");
+
+    return (
+      <div ref={cardRef} className="stack-card-slot">
+        <motion.article
+          className={`stack-bento-card ${isActive ? "is-active" : "is-inactive"}`}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{
+            opacity: isActive ? 1 : 0.52,
+            scale: isActive ? 1 : 0.985,
+            y: 0,
+          }}
+          whileHover={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          onClick={() => {
+            if (!isActive) onSelect();
+          }}
+        >
+          {/* Bento Card Header */}
+          <div className="bento-card-header">
+            <div className="bento-company-block">
+              <div className="bento-icon-box">
+                <IconComponent icon={exp.icon} />
+              </div>
+              <div className="bento-title-group">
+                <div className="bento-kicker-row">
+                  <span className="bento-chapter">Chapter {formatNum(index)}</span>
+                  <span className={`position-badge ${exp.type}`}>
+                    {exp.type === "full-time" ? "Full-Time" : "Internship"}
+                  </span>
+                </div>
+                <h3 className="bento-company-name">{exp.company}</h3>
+                <p className="bento-role-title">{exp.position}</p>
+              </div>
+            </div>
+
+            <div className="bento-meta-pills">
+              <span className="meta-pill period">
+                <IconComponent icon="mdi:calendar-range" />
+                {exp.period}
+              </span>
+              <span className="meta-pill location">
+                <IconComponent icon="mdi:map-marker-outline" />
+                {exp.location}
+              </span>
+            </div>
+          </div>
+
+          {/* Bento Split Body: Contributions Left | Focus & Stack Right */}
+          <div className="bento-card-grid">
+            <div className="bento-contributions-pane">
+              <div className="pane-label">
+                <IconComponent icon="mdi:check-decagram-outline" />
+                <span>Key Contributions</span>
+              </div>
+
+              <ul className="responsibilities-list">
+                {exp.description.map((item, idx) => (
+                  <li key={idx}>
+                    <IconComponent icon="mdi:check-circle" />
+                    {typeof item === "object" ? (
+                      <span dangerouslySetInnerHTML={{ __html: item.text }} />
+                    ) : (
+                      <span>{item}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              {exp.projects && (
+                <div className="timeline-project-cta">
+                  <button
+                    type="button"
+                    className="btn-open-projects-modal"
+                    onClick={() => onOpenProjects(exp)}
+                  >
+                    <div className="cta-left">
+                      <IconComponent icon="mdi:folder-star-multiple" />
+                      <div className="cta-titles">
+                        <span className="main-title">
+                          Key Projects &amp; Modules ({exp.projects.length})
+                        </span>
+                        <span className="sub-title">
+                          Explore all {exp.projects.length} enterprise modules
+                        </span>
+                      </div>
+                    </div>
+                    <div className="cta-right">
+                      <span className="action-pill">View Modules</span>
+                      <IconComponent icon="mdi:arrow-top-right" />
+                    </div>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="bento-focus-pane">
+              <div className="focus-summary-box">
+                <span className="focus-eyebrow">Core Focus</span>
+                <h4 className="focus-heading">{exp.focusTitle}</h4>
+                <p className="focus-desc">{exp.focusSummary}</p>
+              </div>
+
+              <div className="focus-tech-block">
+                <span className="focus-eyebrow">Tech Stack</span>
+                <div className="tech-tags-list">
+                  {exp.technologies.map((tech, idx) => (
+                    <span key={idx} className="timeline-tech-tag">
+                      {tech.isIconify ? (
+                        <IconComponent
+                          icon={tech.icon}
+                          className="tech-icon"
+                          style={{ fontSize: "13px" }}
+                        />
+                      ) : (
+                        <img
+                          src={tech.icon}
+                          alt={tech.name}
+                          className="tech-icon"
+                          style={{ width: "13px", height: "13px" }}
+                        />
+                      )}
+                      {tech.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.article>
+      </div>
+    );
+  }
+
   export default function Experience() {
-    const router = useRouter();
     const [selectedExperienceModal, setSelectedExperienceModal] = useState(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+    const stackRef = useRef(null);
+    const cardRefs = useRef([]);
+
+    const { scrollYProgress } = useScroll({
+      target: stackRef,
+      offset: ["start 120px", "end end"],
+    });
+
+    const smoothProgress = useSpring(scrollYProgress, {
+      stiffness: 180,
+      damping: 28,
+      restDelta: 0.001,
+    });
 
     const experiences = [
       {
         company: "Moltech Solution Pvt Ltd",
         location: "Ahmedabad, Gujarat",
-        period: "May 2025 – Present",
+        period: "May 2025 – October 2026",
         position: "Frontend Web Developer (UI/UX Focus)",
         type: "full-time",
         description: [
@@ -100,7 +259,9 @@
           { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
           { name: "Canva", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" }
         ],
-        icon: "mdi:code-tags"
+        icon: "mdi:code-tags",
+        focusTitle: "Enterprise UI Systems & Design Architecture",
+        focusSummary: "Built scalable PrimeReact & Next.js interfaces, custom data grids, and modular SCSS design tokens across 7+ modules."
       },
       {
         company: "DIT Academy",
@@ -119,7 +280,9 @@
           { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
           { name: "Figma", icon: "logos:figma-icon", isIconify: true }
         ],
-        icon: "mdi:school"
+        icon: "mdi:laptop",
+        focusTitle: "Figma-to-Code & Responsive Foundations",
+        focusSummary: "Converted visual Figma prototypes into clean semantic HTML/CSS layouts and interactive JavaScript components."
       },
       {
         company: "Hupp Technologies Pvt. Ltd.",
@@ -136,7 +299,9 @@
           { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
           { name: "Bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" }
         ],
-        icon: "mdi:office-building"
+        icon: "mdi:office-building",
+        focusTitle: "Production UI Components & Team Delivery",
+        focusSummary: "Collaborated with senior engineers to ship responsive page sections and consistent Bootstrap layouts."
       },
       {
         company: "Webbrains Technologies Private Ltd.",
@@ -152,12 +317,53 @@
         technologies: [
           { name: "HTML", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
           { name: "CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
-          { name: "Bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
-         
+          { name: "Bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" }
         ],
-        icon: "mdi:office-building"
+        icon: "mdi:office-building",
+        focusTitle: "Responsive Web Layouts & CMS Basics",
+        focusSummary: "Started my frontend journey crafting mobile-friendly pages with Bootstrap and exploring WordPress workflows."
       }
     ];
+
+    useEffect(() => {
+      const updateActiveFromScroll = () => {
+        const viewportFocusY = window.innerHeight * 0.4;
+        let closestIndex = 0;
+        let closestDistance = Infinity;
+
+        cardRefs.current.forEach((el, idx) => {
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const cardCenter = rect.top + rect.height / 2;
+          const distance = Math.abs(cardCenter - viewportFocusY);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestIndex = idx;
+          }
+        });
+
+        setActiveIndex((prev) => (prev !== closestIndex ? closestIndex : prev));
+      };
+
+      updateActiveFromScroll();
+      window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
+      window.addEventListener("resize", updateActiveFromScroll, { passive: true });
+      return () => {
+        window.removeEventListener("scroll", updateActiveFromScroll);
+        window.removeEventListener("resize", updateActiveFromScroll);
+      };
+    }, []);
+
+    const scrollToCard = (index) => {
+      setActiveIndex(index);
+      const targetEl = cardRefs.current[index];
+      if (targetEl) {
+        const y = targetEl.getBoundingClientRect().top + window.scrollY - 105;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    };
+
+    const formatNum = (num) => String(num + 1).padStart(2, "0");
 
     return (
       <section className="experience">
@@ -165,7 +371,7 @@
           <div className="section-header">
             <div className="section-badge">Professional Journey</div>
             <h2 className="section-title">
-              <span className="title-gradient">Experience & Expertise</span>
+              <span className="title-gradient">Experience &amp; Expertise</span>
             </h2>
             <p className="section-subtitle">
               My journey as a frontend developer has been focused on creating 
@@ -205,102 +411,92 @@
             </div>
           </div>
 
-          <div className="experience-timeline">
-            <div className="timeline-track">
-              {experiences.map((exp, index) => (
-                <div 
-                  key={index} 
-                  className={`timeline-item ${index === 0 ? 'current' : ''}`}
-                >
-                  {/* Timeline Spine Node */}
-                  <div className="timeline-node">
-                    <div className="node-icon">
-                      <IconComponent icon={exp.icon} />
-                    </div>
-                    {index < experiences.length - 1 && <div className="node-line" />}
-                  </div>
+          {/* Sticky Sidebar + Scroll-Driven Stacking Bento Deck */}
+          <div className="experience-bento-layout">
+            {/* Left Sticky Career Navigator */}
+            <aside className="experience-sticky-sidebar">
+              <div className="sidebar-panel">
+                <div className="sidebar-top">
+                  <span className="sidebar-kicker">Career Trajectory</span>
+                  <span className="sidebar-step">
+                    {formatNum(activeIndex)} / {formatNum(experiences.length - 1)}
+                  </span>
+                </div>
 
-                  {/* Timeline Card */}
-                  <div className="timeline-card">
-                    <div className="card-top-bar">
-                      <div className="company-info-group">
-                        <h3 className="company-name">{exp.company}</h3>
-                        <span className={`position-badge ${exp.type}`}>
-                          {exp.position}
+                <h3 className="sidebar-heading">
+                  Building Scalable Web &amp; UI Systems
+                </h3>
+                <p className="sidebar-copy">
+                  Scroll to stack through each chapter of my frontend &amp; UI/UX engineering journey.
+                </p>
+
+                <div className="sidebar-progress-bar">
+                  <motion.div
+                    className="sidebar-progress-fill"
+                    style={{ scaleX: smoothProgress }}
+                  />
+                </div>
+
+                <nav className="sidebar-chapters" aria-label="Experience chapters">
+                  {experiences.map((exp, index) => {
+                    const isActive = activeIndex === index;
+                    return (
+                      <button
+                        key={index}
+                        type="button"
+                        className={`sidebar-chapter-btn ${isActive ? "active" : ""}`}
+                        onClick={() => scrollToCard(index)}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="bento-sidebar-pill"
+                            className="chapter-pill-bg"
+                            transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                          />
+                        )}
+                        <span className="chapter-icon-mini">
+                          <IconComponent icon={exp.icon} />
                         </span>
-                      </div>
-                      <div className="period-badge">
-                        <IconComponent icon="mdi:calendar-range" />
-                        <span>{exp.period}</span>
-                      </div>
-                    </div>
+                        <div className="chapter-text-mini">
+                          <span className="chapter-name">{exp.company}</span>
+                          <span className="chapter-date">{exp.period}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </nav>
 
-                    <div className="location-row">
-                      <IconComponent icon="mdi:map-marker-outline" />
-                      <span>{exp.location}</span>
-                    </div>
-
-                    <ul className="responsibilities-list">
-                      {exp.description.map((item, idx) => (
-                        <li key={idx}>
-                          <IconComponent icon="mdi:check-circle" />
-                          {typeof item === 'object' ? (
-                            <span dangerouslySetInnerHTML={{ __html: item.text }} />
-                          ) : (
-                            <span>{item}</span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {exp.projects && (
-                      <div className="timeline-project-cta">
-                        <button 
-                          type="button" 
-                          className="btn-open-projects-modal"
-                          onClick={() => setSelectedExperienceModal(exp)}
-                        >
-                          <div className="cta-left">
-                            <IconComponent icon="mdi:folder-star-multiple" />
-                            <div className="cta-titles">
-                              <span className="main-title">Key Projects & Modules ({exp.projects.length})</span>
-                              <span className="sub-title">Detailed breakdown of 7 enterprise modules at Moltech</span>
-                            </div>
-                          </div>
-                          <div className="cta-right">
-                            <span className="action-pill">View All Modules</span>
-                            <IconComponent icon="mdi:arrow-top-right" />
-                          </div>
-                        </button>
-                      </div>
-                    )}
-
-                    <div className="card-tech-footer">
-                      <span className="tech-heading">Technologies:</span>
-                      <div className="tech-tags-list">
-                        {exp.technologies.map((tech, idx) => (
-                          <span key={idx} className="timeline-tech-tag">
-                            {tech.isIconify ? (
-                              <IconComponent 
-                                icon={tech.icon} 
-                                className="tech-icon"
-                                style={{ fontSize: '12px' }} 
-                              />
-                            ) : (
-                              <img 
-                                src={tech.icon} 
-                                alt={tech.name} 
-                                className="tech-icon"
-                                style={{ width: '12px', height: '12px' }}
-                              />
-                            )}
-                            {tech.name}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                <div className="sidebar-mini-stats">
+                  <div className="mini-stat">
+                    <strong>{experiences.length}</strong>
+                    <span>Roles</span>
+                  </div>
+                  <div className="mini-stat">
+                    <strong>7+</strong>
+                    <span>Enterprise Modules</span>
+                  </div>
+                  <div className="mini-stat">
+                    <strong>2021–26</strong>
+                    <span>Timeline</span>
                   </div>
                 </div>
+              </div>
+            </aside>
+
+            {/* Right Scroll-Spotlight Bento Cards */}
+            <div ref={stackRef} className="experience-stack-column">
+              {experiences.map((exp, index) => (
+                <ExperienceBentoCard
+                  key={index}
+                  exp={exp}
+                  index={index}
+                  isActive={activeIndex === index}
+                  cardRef={(el) => {
+                    cardRefs.current[index] = el;
+                  }}
+                  onSelect={() => scrollToCard(index)}
+                  onOpenProjects={setSelectedExperienceModal}
+                />
               ))}
             </div>
           </div>

@@ -16,7 +16,6 @@ export default function Header() {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about-us' },
     { name: 'Projects', href: '/projects' },
-    { name: 'Fun', href: '/fun' },
     { name: 'Contact', href: '/contact' },
   ];
 

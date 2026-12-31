@@ -1,19 +1,134 @@
 "use client";
-import Link from "next/link";
 import Image from "next/image";
 import Button from "@/components/ui/Button/Button";
 import "./Home.scss";
 import IconComponent from "@/components/IconComponent";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import About from "@/features/about/About";
-import { useState } from "react";
 import Services from "@/features/services/Services";
 import Projects from "../projects/Projects";
 import Experience from "../experience/Experience";
 import { AppIcons } from "@/data/appIcons";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useMotionValue,
+  useMotionTemplate,
+  useInView,
+  animate,
+  MotionConfig,
+} from "framer-motion";
+
+const LUXURY_EASE = [0.22, 1, 0.36, 1];
+
+const heroContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const heroItemVariants = {
+  hidden: { opacity: 0, y: 28, filter: "blur(6px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.75,
+      ease: LUXURY_EASE,
+    },
+  },
+};
+
+const sectionRevealProps = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.12 },
+  transition: { duration: 0.75, ease: LUXURY_EASE },
+};
+
+function AnimatedCounter({ target, suffix = "" }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    const controls = animate(0, target, {
+      duration: 1.8,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setCount(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [isInView, target]);
+
+  return (
+    <span ref={ref}>
+      {count}
+      {suffix}
+    </span>
+  );
+}
 
 export default function Home() {
-  const statsRef = useRef(null);
+  const heroVisualRef = useRef(null);
+  const skillsSectionRef = useRef(null);
+
+  // Scroll-linked top laser beam
+  const { scrollYProgress } = useScroll();
+  const scrollBeamScale = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  // 3D magnetic parallax for hero portrait
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 160, damping: 22 });
+  const smoothY = useSpring(pointerY, { stiffness: 160, damping: 22 });
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-12, 12]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [12, -12]);
+  const floatGlowX = useTransform(smoothX, [-0.5, 0.5], [-18, 18]);
+  const floatGlowY = useTransform(smoothY, [-0.5, 0.5], [-18, 18]);
+
+  // Cursor-tracking spotlight for skills section
+  const skillMouseX = useMotionValue(-500);
+  const skillMouseY = useMotionValue(-500);
+  const skillsSpotlight = useMotionTemplate`radial-gradient(460px circle at ${skillMouseX}px ${skillMouseY}px, rgba(99, 102, 241, 0.18), rgba(56, 189, 248, 0.06) 45%, transparent 72%)`;
+
+  const handleHeroPointerMove = (e) => {
+    if (!heroVisualRef.current) return;
+    const rect = heroVisualRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    pointerX.set(nx);
+    pointerY.set(ny);
+  };
+
+  const handleHeroPointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
+  const handleSkillsPointerMove = (e) => {
+    if (!skillsSectionRef.current) return;
+    const rect = skillsSectionRef.current.getBoundingClientRect();
+    skillMouseX.set(e.clientX - rect.left);
+    skillMouseY.set(e.clientY - rect.top);
+  };
+
+  const handleSkillsPointerLeave = () => {
+    skillMouseX.set(-500);
+    skillMouseY.set(-500);
+  };
 
   /* ===============================
      DATA ARRAYS
@@ -210,66 +325,6 @@ export default function Home() {
     },
   ];
 
-  /* ===============================
-     COUNTER ANIMATION
-  =============================== */
-
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-    };
-
-    const observerCallback = (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const statNumbers =
-            entry.target.querySelectorAll(".stat-number");
-
-          statNumbers.forEach((stat) => {
-            const target = parseInt(
-              stat.getAttribute("data-target")
-            );
-            const suffix =
-              stat.getAttribute("data-suffix") || "";
-            const duration = 2000;
-            const increment = target / (duration / 16);
-            let current = 0;
-
-            const updateCounter = () => {
-              current += increment;
-              if (current < target) {
-                stat.textContent = Math.ceil(current);
-                requestAnimationFrame(updateCounter);
-              } else {
-                stat.textContent = target + suffix;
-              }
-            };
-
-            updateCounter();
-          });
-
-          observer.unobserve(entry.target);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-
-    if (statsRef.current) {
-      observer.observe(statsRef.current);
-    }
-
-    return () => {
-      if (statsRef.current) {
-        observer.unobserve(statsRef.current);
-      }
-    };
-  }, []);
-
-
   const [displayText, setDisplayText] = useState("");
   const [roleIndex, setRoleIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
@@ -301,168 +356,396 @@ export default function Home() {
     return () => clearTimeout(timeout);
   }, [charIndex, isDeleting, roleIndex]);
 
-
   return (
-    <div className="home">
-      {/* ================= HERO SECTION ================= */}
-      <section className="hero">
-        <div className="hero-container">
-          <div className="hero-content">
-            <div className="hero-text">
-              <div className="hero-greeting">
-                <span className="wave">👋</span>
-                <span>Hello, I'm</span>
-              </div>
-              <h1 className="hero-title">
-                <span className="title-name">
-                  Tejas Machhi
-                </span>
-                <span
-                  className="title-role"
-                  style={{ color: roleColors[roleIndex] }}
-                >
-                  {displayText}
-                  <span className="cursor">|</span>
-                </span>
-              </h1>
+    <MotionConfig reducedMotion="user">
+      <div className="home">
+        {/* Futuristic Scroll Laser Progress Beam */}
+        <motion.div
+          className="scroll-progress-beam"
+          style={{ scaleX: scrollBeamScale }}
+          aria-hidden="true"
+        />
 
-              <p className="hero-description">
-                Frontend UI Developer & UI/UX Specialist crafting modern, responsive, and user-centered web applications. Practical experience turning Figma designs into scalable React.js, Next.js, and PrimeReact interfaces with clean, modular SCSS.
+        {/* ================= HERO SECTION ================= */}
+        <section
+          className="hero"
+          onMouseMove={handleHeroPointerMove}
+          onMouseLeave={handleHeroPointerLeave}
+        >
+          {/* Futuristic Ambient Aurora Mesh */}
+          <div className="hero-aurora" aria-hidden="true">
+            <motion.div
+              className="aurora-orb orb-1"
+              animate={{
+                x: [0, 35, -20, 0],
+                y: [0, -25, 20, 0],
+                scale: [1, 1.12, 0.96, 1],
+              }}
+              transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+              className="aurora-orb orb-2"
+              animate={{
+                x: [0, -30, 25, 0],
+                y: [0, 30, -18, 0],
+                scale: [1, 0.92, 1.08, 1],
+              }}
+              transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <div className="hero-grid-overlay" />
+          </div>
+
+          <div className="hero-container">
+            <div className="hero-content">
+              <motion.div
+                className="hero-text"
+                variants={heroContainerVariants}
+                initial="hidden"
+                animate="visible"
+              >
+                <motion.div className="hero-greeting" variants={heroItemVariants}>
+                  <span className="wave">👋</span>
+                  <span>Hello, I&apos;m</span>
+                  <span className="status-pill">
+                    <span className="status-dot" />
+                    Available for Projects
+                  </span>
+                </motion.div>
+
+                <motion.h1 className="hero-title" variants={heroItemVariants}>
+                  <span className="title-name">Tejas Machhi</span>
+                  <span
+                    className="title-role"
+                    style={{ color: roleColors[roleIndex] }}
+                  >
+                    {displayText}
+                    <span className="cursor">|</span>
+                  </span>
+                </motion.h1>
+
+                <motion.p className="hero-description" variants={heroItemVariants}>
+                  Frontend UI Developer &amp; UI/UX Specialist crafting modern, responsive, and user-centered web applications. Practical experience turning Figma designs into scalable React.js, Next.js, and PrimeReact interfaces with clean, modular SCSS.
+                </motion.p>
+
+                <motion.div className="hero-buttons" variants={heroItemVariants}>
+                  <motion.div
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                  >
+                    <Button
+                      href="/projects"
+                      variant="primary"
+                      icon="mdi:arrow-right"
+                    >
+                      View My Work
+                    </Button>
+                  </motion.div>
+
+                  <motion.div
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                  >
+                    <Button
+                      onClick={() => window.dispatchEvent(new CustomEvent('open-resume-modal'))}
+                      variant="outline"
+                      icon="mdi:file-document-outline"
+                    >
+                      View Resume
+                    </Button>
+                  </motion.div>
+
+                  <motion.div
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                  >
+                    <Button
+                      href="/contact"
+                      variant="secondary"
+                      icon="mdi:email"
+                    >
+                      Get In Touch
+                    </Button>
+                  </motion.div>
+                </motion.div>
+              </motion.div>
+
+              <motion.div
+                className="code-icon"
+                aria-hidden="true"
+                animate={{
+                  y: [-10, 10, -10],
+                  rotate: [-4, 6, -4],
+                }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <IconComponent icon="noto:rocket" />
+              </motion.div>
+
+              <motion.div
+                ref={heroVisualRef}
+                className="hero-image"
+                initial={{ opacity: 0, scale: 0.88, y: 24 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.2, ease: LUXURY_EASE }}
+              >
+                <motion.div
+                  className="hero-img-container"
+                  style={{
+                    rotateX,
+                    rotateY,
+                    transformPerspective: 1000,
+                  }}
+                >
+                  <motion.div
+                    className="hero-holo-glow"
+                    aria-hidden="true"
+                    style={{ x: floatGlowX, y: floatGlowY }}
+                  />
+
+                  <div className="hero-img-frame">
+                    <Image
+                      src={AppIcons.HeroBanner}
+                      alt="Tejas Machhi"
+                      width={400}
+                      height={400}
+                      className="hero-img"
+                      priority
+                    />
+                  </div>
+
+                  {/* Floating HUD Chips */}
+                  <motion.div
+                    className="hero-hud-chip chip-top"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0, y: [0, -8, 0] }}
+                    transition={{
+                      opacity: { delay: 0.7, duration: 0.5 },
+                      x: { delay: 0.7, duration: 0.5 },
+                      y: { delay: 0.7, duration: 4, repeat: Infinity, ease: "easeInOut" },
+                    }}
+                  >
+                    <IconComponent icon="logos:react" />
+                    <span>React &amp; Next.js</span>
+                  </motion.div>
+
+                  <motion.div
+                    className="hero-hud-chip chip-bottom"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0, y: [0, 8, 0] }}
+                    transition={{
+                      opacity: { delay: 0.85, duration: 0.5 },
+                      x: { delay: 0.85, duration: 0.5 },
+                      y: { delay: 0.85, duration: 4.5, repeat: Infinity, ease: "easeInOut" },
+                    }}
+                  >
+                    <IconComponent icon="mdi:sparkles" />
+                    <span>UI/UX Craft</span>
+                  </motion.div>
+                </motion.div>
+              </motion.div>
+            </div>
+
+            {/* ================= STATS ================= */}
+            <motion.div
+              className="hero-stats"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.25 }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: { staggerChildren: 0.1 },
+                },
+              }}
+            >
+              {statsData.map((stat, index) => (
+                <motion.div
+                  className={`stat-item stat-${stat.variant}`}
+                  key={index}
+                  variants={{
+                    hidden: { opacity: 0, y: 26, scale: 0.96 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: { duration: 0.6, ease: LUXURY_EASE },
+                    },
+                  }}
+                  whileHover={{
+                    y: -6,
+                    scale: 1.02,
+                    transition: { type: "spring", stiffness: 360, damping: 24 },
+                  }}
+                >
+                  <div className="stat-icon">
+                    {stat.renderIcon ? stat.renderIcon() : <IconComponent icon={stat.icon} />}
+                  </div>
+                  <div className="stat-info">
+                    <div className="stat-number">
+                      <AnimatedCounter target={stat.target} suffix={stat.suffix} />
+                    </div>
+                    <div className="stat-label">{stat.label}</div>
+                    <motion.div
+                      className="stat-bar"
+                      style={{ backgroundColor: stat.barColor }}
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, delay: 0.2 + index * 0.08, ease: LUXURY_EASE }}
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        <motion.section className="about-section" {...sectionRevealProps}>
+          <About />
+        </motion.section>
+
+        {/* ================= Experience section ================= */}
+        <motion.section className="experience-section" {...sectionRevealProps}>
+          <Experience />
+        </motion.section>
+
+        {/* ================= SKILLS SECTION ================= */}
+        <section
+          ref={skillsSectionRef}
+          className="skills"
+          onMouseMove={handleSkillsPointerMove}
+          onMouseLeave={handleSkillsPointerLeave}
+        >
+          <motion.div
+            className="skills-spotlight"
+            style={{ background: skillsSpotlight }}
+            aria-hidden="true"
+          />
+
+          <div className="container">
+            <motion.div className="section-header" {...sectionRevealProps}>
+              <span className="skills-kicker">Interactive Tech Matrix</span>
+              <h2 className="section-title">Technologies &amp; Tools I Use</h2>
+              <p className="section-subtitle">
+                The technologies and tools I use to build clean, responsive, and high-performing web applications.
+                Committed to efficiency, scalability, and writing maintainable, well-structured code.
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="skills-grid"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.12 }}
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.055 } },
+              }}
+            >
+
+              {skillsData.map((skill, index) => (
+                <motion.div
+                  className="skill-card"
+                  key={index}
+                  variants={{
+                    hidden: { opacity: 0, y: 28, scale: 0.92 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: { duration: 0.55, ease: LUXURY_EASE },
+                    },
+                  }}
+                  whileHover={{
+                    y: -8,
+                    scale: 1.03,
+                    transition: { type: "spring", stiffness: 380, damping: 22 },
+                  }}
+                >
+                  <div className="skill-card-glow" aria-hidden="true" />
+                  <div className="skill-icon">
+                    {skill.isIconify ? (
+                      <IconComponent icon={skill.icon} />
+                    ) : (
+                      <img src={skill.icon} alt={skill.name} />
+                    )}
+                  </div>
+
+                  <h3>{skill.name}</h3>
+
+                  <div className="skill-meter">
+                    <div className="skill-meter-track">
+                      <motion.div
+                        className="skill-meter-fill"
+                        initial={{ scaleX: 0 }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.9,
+                          delay: 0.15 + index * 0.03,
+                          ease: LUXURY_EASE,
+                        }}
+                        style={{ width: skill.progress }}
+                      />
+                    </div>
+                    <span className="skill-percent">{skill.progress}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        <motion.div {...sectionRevealProps}>
+          <Projects />
+        </motion.div>
+
+        {/* ================= Service section ================= */}
+        <motion.section className="services-section" {...sectionRevealProps}>
+          <Services />
+        </motion.section>
+
+        {/* ================= CTA ================= */}
+        <section className="contact-cta">
+          <div className="container">
+            <motion.div
+              className="cta-content"
+              initial={{ opacity: 0, y: 36, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.75, ease: LUXURY_EASE }}
+            >
+              <h2>Let&apos;s Work Together</h2>
+              <p>
+                Have a project in mind? Let&apos;s create
+                something amazing together.
               </p>
 
-              <div className="hero-buttons">
-                <Button
-                  href="/projects"
-                  variant="primary"
-                  icon="mdi:arrow-right"
-                >
-                  View My Work
-                </Button>
-
-                <Button
-                  onClick={() => window.dispatchEvent(new CustomEvent('open-resume-modal'))}
-                  variant="outline"
-                  icon="mdi:file-document-outline"
-                >
-                  View Resume
-                </Button>
-
+              <motion.div
+                className="cta-btn-wrap"
+                whileHover={{ y: -3, scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              >
                 <Button
                   href="/contact"
-                  variant="secondary"
-                  icon="mdi:email"
+                  variant="primary"
+                  icon="mdi:send"
                 >
                   Get In Touch
                 </Button>
-              </div>
-            </div>
-            <IconComponent icon="noto:rocket" className="code-icon" />
-            <div className="hero-image">
-              <div className="hero-img-container">
-                <Image
-                  src={AppIcons.HeroBanner}
-                  alt="Tejas Machhi"
-                  width={400}
-                  height={400}
-                  className="hero-img"
-                />
-
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
-          {/* ================= STATS ================= */}
-          <div className="hero-stats" ref={statsRef}>
-            {statsData.map((stat, index) => (
-              <div className={`stat-item stat-${stat.variant}`} key={index}>
-                <div className="stat-icon">
-                  {stat.renderIcon ? stat.renderIcon() : <IconComponent icon={stat.icon} />}
-                </div>
-                <div className="stat-info">
-                  <div
-                    className="stat-number"
-                    data-target={stat.target}
-                    data-suffix={stat.suffix}
-                  >
-                    {stat.target}{stat.suffix}
-                  </div>
-                  <div className="stat-label">{stat.label}</div>
-                  <div
-                    className="stat-bar"
-                    style={{ backgroundColor: stat.barColor }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-
-      </section>
-
-
-
-      <section className="about-section">
-        <About />
-      </section>
-      {/* ================= Experience section ================= */}
-      <section className="experience-section">
-        <Experience />
-      </section>
-
-      {/* ================= SKILLS SECTION ================= */}
-      <section className="skills">
-        <div className="container">
-          <div className="section-header">
-            <h2 className="section-title">Technologies & Tools I Use</h2>
-            <p className="section-subtitle">
-              The technologies and tools I use to build clean, responsive, and high-performing web applications.
-              Committed to efficiency, scalability, and writing maintainable, well-structured code.
-            </p>
-          </div>
-
-          <div className="skills-grid">
-            {skillsData.map((skill, index) => (
-              <div className="skill-card" key={index}>
-                <div className="skill-icon">
-                  {skill.isIconify ? (
-                    <IconComponent icon={skill.icon} />
-                  ) : (
-                    <img src={skill.icon} alt={skill.name} />
-                  )}
-                </div>
-
-                <h3>{skill.name}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <Projects />
-
-      {/* ================= Service section ================= */}
-      <section className="services-section">
-        <Services />
-      </section>
-      {/* ================= CTA ================= */}
-      <section className="contact-cta">
-        <div className="container">
-          <div className="cta-content">
-            <h2>Let's Work Together</h2>
-            <p>
-              Have a project in mind? Let's create
-              something amazing together.
-            </p>
-
-            <Button
-              href="/contact"
-              variant="primary"
-              icon="mdi:send"
-            >
-              Get In Touch
-            </Button>
-          </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </MotionConfig>
   );
 }

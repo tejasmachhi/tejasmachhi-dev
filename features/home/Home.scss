@@ -16,6 +16,20 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 
 .home {
   padding-top: 75px;
+  position: relative;
+
+  // Futuristic Scroll Progress Laser Beam
+  .scroll-progress-beam {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4f46e5 0%, #38bdf8 50%, #a855f7 100%);
+    transform-origin: 0% 50%;
+    z-index: 9999;
+    pointer-events: none;
+  }
 
   // Hero Section
   .hero {
@@ -25,6 +39,47 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     background: linear-gradient(135deg, $bg 0%, $white 100%);
     position: relative;
     overflow: hidden;
+
+    .hero-aurora {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+
+      .aurora-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.35;
+
+        &.orb-1 {
+          width: 380px;
+          height: 380px;
+          top: -80px;
+          right: 8%;
+          background: radial-gradient(circle, rgba(79, 70, 229, 0.38) 0%, transparent 70%);
+        }
+
+        &.orb-2 {
+          width: 320px;
+          height: 320px;
+          bottom: -60px;
+          left: 5%;
+          background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, transparent 70%);
+        }
+      }
+
+      .hero-grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(79, 70, 229, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(79, 70, 229, 0.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      }
+    }
 
     @media (max-width: 768px) {
       padding: 30px 0 20px;
@@ -39,6 +94,8 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
       max-width: 1400px;
       margin: 0 auto;
       padding: 0;
+      position: relative;
+      z-index: 1;
 
       @media (max-width: 1024px) {
         width: calc(100% - 48px);
@@ -75,10 +132,31 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
           .hero-greeting {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 12px;
             margin-bottom: 20px;
             font-size: 18px;
             color: $gray;
+
+            .status-pill {
+              display: inline-flex;
+              align-items: center;
+              gap: 7px;
+              padding: 5px 12px;
+              font-size: 12px;
+              font-weight: 600;
+              color: #059669;
+              background: rgba(16, 185, 129, 0.1);
+              border: 1px solid rgba(16, 185, 129, 0.25);
+              border-radius: 9999px;
+
+              .status-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #10b981;
+              }
+            }
 
             @media (max-width: 768px) {
               justify-content: center;
@@ -185,24 +263,109 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
         }
 
         .hero-image {
+          display: flex;
+          justify-content: center;
+
+          @media (max-width: 768px) {
+            order: -1;
+          }
+
           .hero-img-container {
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
+            transform-style: preserve-3d;
 
             @media (max-width: 768px) {
-              margin-bottom: 40px;
-              order: -1;
+              margin-bottom: 24px;
             }
 
             @media (max-width: 480px) {
-              margin-bottom: 30px;
+              margin-bottom: 16px;
+            }
+
+            .hero-holo-glow {
+              position: absolute;
+              width: 90%;
+              height: 90%;
+              border-radius: 50%;
+              background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(56, 189, 248, 0.1) 45%, transparent 72%);
+              filter: blur(24px);
+              z-index: 0;
+              pointer-events: none;
+            }
+
+            .hero-img-frame {
+              position: relative;
+              z-index: 1;
+              border-radius: 24px;
+              overflow: hidden;
+              border: 1px solid rgba(79, 70, 229, 0.16);
+              background: #ffffff;
+
+              @media (max-width: 768px) {
+                border-radius: 50%;
+              }
+            }
+
+            .hero-hud-chip {
+              position: absolute;
+              z-index: 3;
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              padding: 10px 14px;
+              background: rgba(255, 255, 255, 0.92);
+              backdrop-filter: blur(12px);
+              border: 1px solid rgba(79, 70, 229, 0.2);
+              border-radius: 12px;
+              font-size: 13px;
+              font-weight: 600;
+              color: #0f172a;
+              white-space: nowrap;
+              pointer-events: none;
+
+              svg {
+                width: 18px;
+                height: 18px;
+                color: $accent;
+              }
+
+              &.chip-top {
+                top: 18px;
+                right: -24px;
+              }
+
+              &.chip-bottom {
+                bottom: 22px;
+                left: -24px;
+              }
+
+              @media (max-width: 768px) {
+                padding: 8px 12px;
+                font-size: 12px;
+
+                &.chip-top {
+                  top: 8px;
+                  right: -8px;
+                }
+
+                &.chip-bottom {
+                  bottom: 8px;
+                  left: -8px;
+                }
+              }
+
+              @media (max-width: 480px) {
+                display: none;
+              }
             }
 
             .hero-img {
               width: 100%;
               height: auto;
+              display: block;
               border-radius: $border-radius;
               object-fit: cover;
 
@@ -289,14 +452,13 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
           background: #ffffff;
           border-radius: 16px;
           border: 1px solid rgba(226, 232, 240, 0.95);
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
           padding: 22px 20px;
           display: flex;
           align-items: center;
           gap: 16px;
           position: relative;
           overflow: hidden;
-          transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+          transition: border-color 0.25s ease, transform 0.25s ease;
 
           // Top gradient accent strip
           &::before {
@@ -311,8 +473,6 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
           }
 
           &:hover {
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-
             &::before {
               opacity: 1;
             }
@@ -401,7 +561,13 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
             }
 
             .stat-bar {
-              display: none;
+              display: block;
+              width: 100%;
+              height: 3px;
+              margin-top: 10px;
+              border-radius: 9999px;
+              transform-origin: left center;
+              opacity: 0.75;
             }
           }
         }
@@ -438,14 +604,25 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   }
 
   .skills {
+    position: relative;
+    overflow: hidden;
     padding: 80px 20px;
     background: #0f172a;
+
+    .skills-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
 
     @media (max-width: 768px) {
       padding: 60px 15px;
     }
 
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 1400px;
       margin: 0 auto;
 
@@ -457,6 +634,20 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     .section-header {
       text-align: center;
       margin-bottom: 50px;
+
+      .skills-kicker {
+        display: inline-block;
+        padding: 6px 14px;
+        margin-bottom: 14px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #818cf8;
+        background: rgba(99, 102, 241, 0.14);
+        border: 1px solid rgba(99, 102, 241, 0.28);
+      }
 
       @media (max-width: 768px) {
         margin-bottom: 35px;
@@ -488,6 +679,7 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     }
 
     .skills-grid {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 25px;
@@ -507,17 +699,32 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     }
 
     .skill-card {
-      background: #1e293b;
+      position: relative;
+      z-index: 1;
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(12px);
       padding: 24px 16px;
-      border-radius: $border-radius;
+      border-radius: 14px;
       text-align: center;
-      transition: all 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: border-color 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+
+      .skill-card-glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.16), transparent 65%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
 
       &:hover {
-        transform: translateY(-4px);
-        border-color: rgba($accent, 0.5);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        border-color: rgba(129, 140, 248, 0.55);
+
+        .skill-card-glow {
+          opacity: 1;
+        }
       }
 
       @media (max-width: 768px) {
@@ -525,13 +732,43 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
       }
 
       h3 {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
         color: #ffffff;
-        font-weight: 500;
+        font-weight: 600;
         margin-top: 10px;
+        margin-bottom: 12px;
 
         @media (max-width: 768px) {
           font-size: 1rem;
+        }
+      }
+
+      .skill-meter {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+
+        .skill-meter-track {
+          flex: 1;
+          height: 5px;
+          background: rgba(255, 255, 255, 0.08);
+          border-radius: 9999px;
+          overflow: hidden;
+        }
+
+        .skill-meter-fill {
+          height: 100%;
+          border-radius: 9999px;
+          background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
+          transform-origin: left center;
+        }
+
+        .skill-percent {
+          font-size: 11px;
+          font-weight: 700;
+          color: #94a3b8;
+          font-variant-numeric: tabular-nums;
         }
       }
     }
@@ -630,9 +867,15 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 
   // Contact CTA Section
   .contact-cta {
+    position: relative;
+    overflow: hidden;
     padding: 80px 0;
     background: linear-gradient(135deg, $accent, $primary);
     color: $white;
+
+    .cta-btn-wrap {
+      display: inline-block;
+    }
 
     @media (max-width: 768px) {
       padding: 60px 0;
@@ -764,9 +1007,7 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 
     &:hover {
       transform: translateY(-12px) scale(1.02);
-      border-color: rgba(99, 102, 241, 0.3);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
-        0 0 20px rgba(99, 102, 241, 0.1);
+      border-color: rgba(99, 102, 241, 0.35);
 
       &::before {
         opacity: 1;
@@ -861,5 +1102,69 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
         flex-wrap: wrap;
       }
     }
+  }
+}
+
+[data-theme="dark"] .home {
+  .hero {
+    background: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
+
+    .hero-aurora .hero-grid-overlay {
+      background-image:
+        linear-gradient(rgba(129, 140, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(129, 140, 248, 0.06) 1px, transparent 1px);
+    }
+
+    .hero-greeting {
+      color: #94a3b8;
+    }
+
+    .hero-title .title-name {
+      color: #f8fafc;
+    }
+
+    .hero-description {
+      color: #94a3b8;
+    }
+
+    .hero-img-container {
+      .hero-img-frame {
+        border-color: rgba(129, 140, 248, 0.28);
+        background: #131b2e;
+      }
+
+      .hero-hud-chip {
+        background: rgba(15, 23, 42, 0.88);
+        border-color: rgba(129, 140, 248, 0.3);
+        color: #f8fafc;
+      }
+    }
+
+    .hero-stats .stat-item {
+      background: #131b2e;
+      border-color: rgba(255, 255, 255, 0.08);
+
+      .stat-number {
+        color: #f8fafc;
+      }
+
+      .stat-label {
+        color: #94a3b8;
+      }
+    }
+  }
+
+  .about-section {
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .experience-section {
+    background: #0b0f19;
+  }
+
+  .services-section {
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.08);
   }
 }
