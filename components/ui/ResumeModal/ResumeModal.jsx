@@ -665,7 +665,7 @@ LANGUAGES & INTERESTS
                 <div className="skill-row">
                   <span className="skill-label">Personal Details:</span>
                   <span className="skill-items">Date of Birth: 27/10/2000 | Nationality: Indian</span>
-                  Framer Motion                </div>
+                </div>
               </div>
             </section>
           </div>
