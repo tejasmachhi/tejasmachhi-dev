@@ -380,37 +380,6 @@
             </p>
           </div>
 
-          {/* Resume Action Banner */}
-          <div className="resume-cta-banner">
-            <div className="resume-cta-info">
-              <h3 className="resume-cta-title">Looking for my Official Resume?</h3>
-              <p className="resume-cta-desc">
-                Review my structured work history, categorized tech stack, and key project contributions in a modern interactive view, or export directly as a print-ready PDF.
-              </p>
-            </div>
-            <div className="resume-cta-actions">
-              <button 
-                type="button" 
-                className="resume-btn-view"
-                onClick={() => window.dispatchEvent(new CustomEvent('open-resume-modal'))}
-              >
-                <IconComponent icon="mdi:eye-outline" />
-                <span>View Resume</span>
-              </button>
-              <button 
-                type="button" 
-                className="resume-btn-download"
-                onClick={() => {
-                  window.dispatchEvent(new CustomEvent('open-resume-modal'));
-                  setTimeout(() => window.print(), 350);
-                }}
-              >
-                <IconComponent icon="mdi:download" />
-                <span>Download PDF</span>
-              </button>
-            </div>
-          </div>
-
           {/* Sticky Sidebar + Scroll-Driven Stacking Bento Deck */}
           <div className="experience-bento-layout">
             {/* Left Sticky Career Navigator */}
@@ -479,6 +448,29 @@
                     <strong>2021–26</strong>
                     <span>Timeline</span>
                   </div>
+                </div>
+
+                {/* Compact Sticky Resume Actions */}
+                <div className="sidebar-resume-actions">
+                  <button
+                    type="button"
+                    className="sidebar-resume-btn primary"
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-resume-modal'))}
+                  >
+                    <IconComponent icon="mdi:eye-outline" />
+                    <span>View Resume</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="sidebar-resume-btn secondary"
+                    onClick={() => {
+                      window.dispatchEvent(new CustomEvent('open-resume-modal'));
+                      setTimeout(() => window.print(), 350);
+                    }}
+                  >
+                    <IconComponent icon="mdi:download" />
+                    <span>PDF</span>
+                  </button>
                 </div>
               </div>
             </aside>

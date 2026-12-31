@@ -75,10 +75,10 @@
 
   .section-header {
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 32px;
 
     @media (max-width: 768px) {
-      margin-bottom: 35px;
+      margin-bottom: 24px;
     }
 
     .section-badge {
@@ -117,103 +117,6 @@
 
       @media (max-width: 768px) {
         font-size: 14px;
-      }
-    }
-  }
-
-  .resume-cta-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 24px 30px;
-    background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%);
-    border: 1px solid rgba(99, 102, 241, 0.3);
-    border-radius: 14px;
-    margin-bottom: 45px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-
-    @media (max-width: 868px) {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 20px;
-      gap: 18px;
-    }
-
-    .resume-cta-info {
-      flex: 1;
-
-      .resume-cta-title {
-        font-size: 20px;
-        font-weight: 700;
-        color: #ffffff;
-        margin: 0 0 6px;
-      }
-
-      .resume-cta-desc {
-        font-size: 13.5px;
-        color: var(--neutral-400);
-        margin: 0;
-        line-height: 1.5;
-        max-width: 650px;
-      }
-    }
-
-    .resume-cta-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-
-      @media (max-width: 600px) {
-        width: 100%;
-        flex-direction: column;
-
-        button {
-          width: 100%;
-          justify-content: center;
-        }
-      }
-
-      .resume-btn-view {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 11px 22px;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 600;
-        background: linear-gradient(135deg, #6366f1, #4f46e5);
-        color: #ffffff;
-        border: none;
-        cursor: pointer;
-        transition: all 0.25s ease;
-
-        &:hover {
-          transform: translateY(-2px);
-        }
-      }
-
-      .resume-btn-download {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 11px 20px;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 600;
-        background: rgba(255, 255, 255, 0.08);
-        color: #e2e8f0;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        cursor: pointer;
-        transition: all 0.25s ease;
-
-        &:hover {
-          background: rgba(255, 255, 255, 0.15);
-          color: #ffffff;
-          transform: translateY(-2px);
-        }
       }
     }
   }
@@ -430,6 +333,59 @@
               font-size: 10.5px;
               font-weight: 600;
               color: #64748b;
+            }
+          }
+        }
+
+        .sidebar-resume-actions {
+          display: flex;
+          gap: 8px;
+          margin-top: 14px;
+          padding-top: 14px;
+          border-top: 1px solid #e2e8f0;
+
+          .sidebar-resume-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 38px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            svg {
+              font-size: 15px;
+              flex-shrink: 0;
+            }
+
+            &.primary {
+              flex: 1;
+              padding: 0 12px;
+              background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+              color: #ffffff;
+              border: 1px solid #4f46e5;
+
+              &:hover {
+                opacity: 0.92;
+                transform: translateY(-1px);
+              }
+            }
+
+            &.secondary {
+              padding: 0 12px;
+              background: #ffffff;
+              color: #334155;
+              border: 1px solid #cbd5e1;
+
+              &:hover {
+                border-color: #4f46e5;
+                color: #4f46e5;
+                background: #eef2ff;
+              }
             }
           }
         }
@@ -1054,6 +1010,22 @@
           }
           span {
             color: #94a3b8;
+          }
+        }
+      }
+
+      .sidebar-resume-actions {
+        border-top-color: rgba(255, 255, 255, 0.08);
+
+        .sidebar-resume-btn.secondary {
+          background: #0b0f19;
+          border-color: rgba(255, 255, 255, 0.14);
+          color: #e2e8f0;
+
+          &:hover {
+            border-color: #818cf8;
+            color: #ffffff;
+            background: rgba(99, 102, 241, 0.2);
           }
         }
       }
