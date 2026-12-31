@@ -5,7 +5,7 @@ export const projects = [
     slug: "unnati-enterprise",
     description: "Industrial safety equipment & PPE supplier platform built with Next.js & SCSS, featuring responsive catalogs and quotation inquiry workflows.",
     tech: ["Next.js", "React", "SCSS", "JavaScript", "Responsive Design"],
-    image: "/assets/img/Unnati-Enterprise.png",
+    image: "/assets/img/banners/unnati-enterprise-banner.png",
     liveLink: "https://unnati-enterprise-website.vercel.app",
     githubLink: "https://github.com/tejasmachhi/unnati-enterprise-website",
     overview: "Unnati Enterprise is Gujarat's trusted partner for high-performance industrial safety equipment and certified PPE supplies. The web platform provides comprehensive catalogs for ISI & CE certified personal protective equipment, fire safety systems, and road safety solutions designed for factories, construction sites, and warehouses with intuitive quote request and consultation flows.",
@@ -24,8 +24,8 @@ export const projects = [
     slug: "omega",
     description: "Responsive Web Design with modern UI/UX principles and clean aesthetics",
     tech: ["HTML", "CSS", "JavaScript", "Responsive Design"],
-    image: "/assets/img/omega-rwd.png",
-    liveLink: "https://omega-project.example.com",
+    image: "/assets/img/banners/omega-banner.png",
+    liveLink: "https://omega-sigma-ten.vercel.app/",
     githubLink: "https://github.com/tejasmachhi/omega"
   },
   {
@@ -34,7 +34,7 @@ export const projects = [
     slug: "leaf-tech",
     description: "Multi-page responsive website built with Bootstrap framework and jQuery",
     tech: ["HTML", "Bootstrap", "jQuery", "Responsive Design"],
-    image: "/assets/img/leaf-tech.jpg",
+    image: "/assets/img/banners/leaf-tech-banner.png",
     liveLink: "https://leaf-tech-two.vercel.app/",
     githubLink: "https://github.com/tejasmachhi/lorem-5-page"
   },
@@ -44,7 +44,7 @@ export const projects = [
     slug: "rocket-media",
     description: "Modern business website with interactive animations and dynamic content",
     tech: ["HTML", "CSS", "JavaScript", "Animations"],
-    image: "/assets/img/rocket-media.png",
+    image: "/assets/img/banners/rocket-media-banner.png",
     liveLink: "https://rocket-media-demo.vercel.app/",
     githubLink: "https://github.com/tejasmachhi/rocket-media"
   },
@@ -54,7 +54,7 @@ export const projects = [
     slug: "hupp-tech",
     description: "Technology company landing page with modern design and user experience",
     tech: ["HTML", "CSS", "jQuery", "UI/UX Design"],
-    image: "/assets/img/hupp-tech.png",
+    image: "/assets/img/banners/hupp-tech-banner.png",
     liveLink: "https://hupp-tech.example.com",
     githubLink: "https://github.com/tejasmachhi/hupp-tech"
   },
@@ -64,19 +64,9 @@ export const projects = [
     slug: "blue-berry",
     description: "E-commerce website with responsive design and modern shopping experience",
     tech: ["HTML", "CSS", "Bootstrap", "E-commerce"],
-    image: "/assets/img/blue-berry-p1.png",
+    image: "/assets/img/banners/blue-berry-banner.png",
     liveLink: "https://blue-berry-azure.vercel.app/",
     githubLink: "https://github.com/tejasmachhi/blue-berry"
-  },
-  {
-    id: 7,
-    title: "AI Tool Directory",
-    slug: "ai-tool-directory",
-    description: "AI-generated web page showcasing various AI tools and technologies",
-    tech: ["HTML", "CSS", "JavaScript", "AI Integration"],
-    image: "/assets/img/Ai-tools.png",
-    liveLink: "https://ai-tools.example.com",
-    githubLink: "https://github.com/tejasmachhi/ai-tools"
   },
   {
     id: 8,
@@ -84,7 +74,7 @@ export const projects = [
     slug: "template-lab",
     description: "Live HTML email template testing studio and document/PDF viewer with split code editor, Doc/PDF, Email (650px), and Mobile preview modes, zoom controls, and PDF export.",
     tech: ["Next.js", "React", "HTML/CSS", "Email Templates", "Doc / PDF"],
-    image: "/assets/img/template-lab.png",
+    image: "/assets/img/banners/template-lab-banner.png",
     liveLink: "https://html-template-viewer-eosin.vercel.app/",
     overview: "Template Lab is a live browser-based studio built for testing HTML email templates, transactional layouts, and printable HTML documents. It pairs a line-numbered HTML source editor with a real-time preview canvas so developers and designers can verify email rendering, document formatting, and responsive breakpoints in one workspace.",
     features: [
