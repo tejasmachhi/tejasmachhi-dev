@@ -701,95 +701,130 @@ $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     .skill-card {
       position: relative;
       z-index: 1;
-      background: rgba(30, 41, 59, 0.88);
-      backdrop-filter: blur(12px);
-      padding: 24px 16px;
-      border-radius: 14px;
-      text-align: center;
-      transition: border-color 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      overflow: hidden;
+      padding: 1.5px;
+      background: rgba(148, 163, 184, 0.22);
+      clip-path: polygon(
+        18px 0,
+        calc(100% - 18px) 0,
+        100% 18px,
+        100% calc(100% - 18px),
+        calc(100% - 18px) 100%,
+        18px 100%,
+        0 calc(100% - 18px),
+        0 18px
+      );
+      transition: background 0.3s ease;
+
+      .skill-card-inner {
+        position: relative;
+        height: 100%;
+        background: #162033;
+        padding: 26px 16px 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        clip-path: polygon(
+          17px 0,
+          calc(100% - 17px) 0,
+          100% 17px,
+          100% calc(100% - 17px),
+          calc(100% - 17px) 100%,
+          17px 100%,
+          0 calc(100% - 17px),
+          0 17px
+        );
+        transition: background 0.3s ease;
+        overflow: hidden;
+
+        @media (max-width: 768px) {
+          padding: 24px 14px 20px;
+        }
+      }
 
       .skill-card-glow {
         position: absolute;
         inset: 0;
-        background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.16), transparent 65%);
+        background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.2), transparent 65%);
         opacity: 0;
         transition: opacity 0.3s ease;
         pointer-events: none;
       }
 
+      .skill-corner-index {
+        position: absolute;
+        top: 12px;
+        right: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        color: rgba(148, 163, 184, 0.55);
+        font-variant-numeric: tabular-nums;
+      }
+
       &:hover {
-        border-color: rgba(129, 140, 248, 0.55);
+        background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+
+        .skill-card-inner {
+          background: #1b2740;
+        }
 
         .skill-card-glow {
           opacity: 1;
         }
-      }
 
-      @media (max-width: 768px) {
-        padding: 25px 15px;
+        .skill-corner-index {
+          color: #a5b4fc;
+        }
+
+        .skill-icon {
+          border-color: rgba(129, 140, 248, 0.45);
+          background: rgba(99, 102, 241, 0.14);
+          transform: scale(1.06);
+        }
       }
 
       h3 {
-        font-size: 1.05rem;
+        font-size: 1rem;
         color: #ffffff;
         font-weight: 600;
-        margin-top: 10px;
-        margin-bottom: 12px;
+        margin: 0;
 
         @media (max-width: 768px) {
-          font-size: 1rem;
-        }
-      }
-
-      .skill-meter {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 4px;
-
-        .skill-meter-track {
-          flex: 1;
-          height: 5px;
-          background: rgba(255, 255, 255, 0.08);
-          border-radius: 9999px;
-          overflow: hidden;
-        }
-
-        .skill-meter-fill {
-          height: 100%;
-          border-radius: 9999px;
-          background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%);
-          transform-origin: left center;
-        }
-
-        .skill-percent {
-          font-size: 11px;
-          font-weight: 700;
-          color: #94a3b8;
-          font-variant-numeric: tabular-nums;
+          font-size: 0.95rem;
         }
       }
     }
 
     .skill-icon {
-      font-size: 40px;
-      margin-bottom: 15px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 14px;
       color: $accent;
+      transition: all 0.3s ease;
 
       img {
-        width: 40px;
-        height: 40px;
+        width: 32px;
+        height: 32px;
         object-fit: contain;
       }
 
       @media (max-width: 768px) {
-        font-size: 35px;
+        width: 52px;
+        height: 52px;
+        font-size: 28px;
 
         img {
-          width: 35px;
-          height: 35px;
+          width: 28px;
+          height: 28px;
         }
       }
     }

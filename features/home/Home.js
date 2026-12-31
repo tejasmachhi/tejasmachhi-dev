@@ -669,33 +669,20 @@ export default function Home() {
                     transition: { type: "spring", stiffness: 380, damping: 22 },
                   }}
                 >
-                  <div className="skill-card-glow" aria-hidden="true" />
-                  <div className="skill-icon">
-                    {skill.isIconify ? (
-                      <IconComponent icon={skill.icon} />
-                    ) : (
-                      <img src={skill.icon} alt={skill.name} />
-                    )}
-                  </div>
-
-                  <h3>{skill.name}</h3>
-
-                  <div className="skill-meter">
-                    <div className="skill-meter-track">
-                      <motion.div
-                        className="skill-meter-fill"
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true }}
-                        transition={{
-                          duration: 0.9,
-                          delay: 0.15 + index * 0.03,
-                          ease: LUXURY_EASE,
-                        }}
-                        style={{ width: skill.progress }}
-                      />
+                  <div className="skill-card-inner">
+                    <div className="skill-card-glow" aria-hidden="true" />
+                    <span className="skill-corner-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="skill-icon">
+                      {skill.isIconify ? (
+                        <IconComponent icon={skill.icon} />
+                      ) : (
+                        <img src={skill.icon} alt={skill.name} />
+                      )}
                     </div>
-                    <span className="skill-percent">{skill.progress}</span>
+
+                    <h3>{skill.name}</h3>
                   </div>
                 </motion.div>
               ))}

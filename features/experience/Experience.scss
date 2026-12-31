@@ -243,21 +243,15 @@
               z-index: 0;
             }
 
-            .chapter-icon-mini {
+            .chapter-dot-indicator {
               position: relative;
               z-index: 1;
-              width: 30px;
-              height: 30px;
-              border-radius: 8px;
-              background: #ffffff;
-              border: 1px solid #e2e8f0;
-              color: #64748b;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 15px;
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+              background: #cbd5e1;
               flex-shrink: 0;
-              transition: all 0.2s ease;
+              transition: background 0.2s ease, transform 0.2s ease;
             }
 
             .chapter-text-mini {
@@ -283,10 +277,9 @@
             }
 
             &.active {
-              .chapter-icon-mini {
+              .chapter-dot-indicator {
                 background: #4f46e5;
-                border-color: #4f46e5;
-                color: #ffffff;
+                transform: scale(1.25);
               }
 
               .chapter-text-mini {
@@ -365,12 +358,13 @@
             &.primary {
               flex: 1;
               padding: 0 12px;
-              background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
+              background: #0f172a;
               color: #ffffff;
-              border: 1px solid #4f46e5;
+              border: 1px solid #0f172a;
 
               &:hover {
-                opacity: 0.92;
+                background: #1e293b;
+                border-color: #1e293b;
                 transform: translateY(-1px);
               }
             }
@@ -406,183 +400,35 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 16px;
-        padding: 24px 26px;
+        padding: 0;
+        overflow: hidden;
         transform-origin: top center;
         transition: background 0.35s ease, border-color 0.35s ease;
 
-        @media (max-width: 768px) {
-          padding: 18px;
-        }
-
         &.is-active {
-          background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%);
-          border-color: #7c3aed;
-          color: #ffffff;
+          background: #ffffff;
+          border: 1.5px solid #0f172a;
+          border-left: 4px solid #4f46e5;
 
           .bento-card-header {
-            border-bottom-color: rgba(255, 255, 255, 0.16);
-
-            .bento-company-block {
-              .bento-icon-box {
-                background: rgba(255, 255, 255, 0.16);
-                border-color: rgba(255, 255, 255, 0.28);
-                color: #ffffff;
-              }
-
-              .bento-title-group {
-                .bento-kicker-row .bento-chapter {
-                  color: #e0e7ff;
-                }
-
-                .bento-kicker-row .position-badge {
-                  &.full-time {
-                    background: rgba(255, 255, 255, 0.18);
-                    color: #ffffff;
-                    border-color: rgba(255, 255, 255, 0.3);
-                  }
-
-                  &.internship {
-                    background: rgba(253, 224, 71, 0.2);
-                    color: #fef08a;
-                    border-color: rgba(253, 224, 71, 0.35);
-                  }
-                }
-
-                .bento-company-name {
-                  color: #ffffff;
-                }
-
-                .bento-role-title {
-                  color: #e0e7ff;
-                }
-              }
-            }
-
-            .bento-meta-pills .meta-pill {
-              background: rgba(255, 255, 255, 0.14);
-              border-color: rgba(255, 255, 255, 0.22);
-              color: #ffffff;
-
-              svg {
-                color: #e0e7ff;
-              }
-            }
+            background: rgba(79, 70, 229, 0.08);
+            border-bottom-color: rgba(79, 70, 229, 0.22);
           }
 
-          .bento-card-grid {
-            .bento-contributions-pane {
-              .pane-label {
-                color: #e0e7ff;
-
-                svg {
-                  color: #ffffff;
-                }
-              }
-
-              .responsibilities-list li {
-                color: rgba(255, 255, 255, 0.92);
-
-                svg {
-                  color: #6ee7b7;
-                }
-
-                span {
-                  color: rgba(255, 255, 255, 0.92);
-
-                  .tech-highlight {
-                    color: #ffffff;
-                    text-decoration: underline;
-                    text-decoration-color: rgba(255, 255, 255, 0.45);
-                    text-underline-offset: 3px;
-                  }
-                }
-              }
-
-              .timeline-project-cta .btn-open-projects-modal {
-                background: rgba(255, 255, 255, 0.14);
-                border-color: rgba(255, 255, 255, 0.28);
-
-                &:hover {
-                  background: rgba(255, 255, 255, 0.22);
-                  border-color: rgba(255, 255, 255, 0.45);
-
-                  .cta-right .action-pill {
-                    background: #ffffff;
-                    color: #4f46e5;
-                  }
-                }
-
-                .cta-left {
-                  svg {
-                    color: #ffffff;
-                  }
-
-                  .cta-titles {
-                    .main-title {
-                      color: #ffffff;
-                    }
-                    .sub-title {
-                      color: #e0e7ff;
-                    }
-                  }
-                }
-
-                .cta-right {
-                  .action-pill {
-                    background: #ffffff;
-                    color: #4f46e5;
-                  }
-
-                  svg {
-                    color: #ffffff;
-                  }
-                }
-              }
-            }
-
-            .bento-focus-pane {
-              background: rgba(255, 255, 255, 0.12);
-              border-color: rgba(255, 255, 255, 0.22);
-
-              .focus-eyebrow {
-                color: #e0e7ff;
-              }
-
-              .focus-summary-box {
-                .focus-heading {
-                  color: #ffffff;
-                }
-                .focus-desc {
-                  color: rgba(255, 255, 255, 0.88);
-                }
-              }
-
-              .focus-tech-block {
-                border-top-color: rgba(255, 255, 255, 0.18);
-
-                .tech-tags-list .timeline-tech-tag {
-                  background: rgba(255, 255, 255, 0.16);
-                  border-color: rgba(255, 255, 255, 0.25);
-                  color: #ffffff;
-
-                  &:hover {
-                    background: #ffffff;
-                    color: #4f46e5;
-                    border-color: #ffffff;
-                  }
-                }
-              }
-            }
+          .bento-focus-pane {
+            background: #f8fafc;
+            border-color: #cbd5e1;
           }
         }
 
         &.is-inactive {
           background: #f8fafc;
+          border-color: #e2e8f0;
           cursor: pointer;
         }
 
         &:hover {
-          border-color: rgba(79, 70, 229, 0.5);
+          border-color: #64748b;
         }
 
         .bento-card-header {
@@ -591,43 +437,25 @@
           justify-content: space-between;
           gap: 16px;
           flex-wrap: wrap;
-          padding-bottom: 18px;
-          margin-bottom: 18px;
-          border-bottom: 1px solid #f1f5f9;
+          padding: 20px 26px 18px;
+          background: rgba(79, 70, 229, 0.05);
+          border-bottom: 1.5px solid rgba(79, 70, 229, 0.16);
+
+          @media (max-width: 768px) {
+            padding: 16px 18px;
+          }
 
           .bento-company-block {
             display: flex;
             align-items: flex-start;
-            gap: 14px;
-
-            .bento-icon-box {
-              width: 48px;
-              height: 48px;
-              border-radius: 12px;
-              background: #eef2ff;
-              border: 1px solid #c7d2fe;
-              color: #4f46e5;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 22px;
-              flex-shrink: 0;
-            }
 
             .bento-title-group {
               .bento-kicker-row {
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                flex-wrap: wrap;
+                gap: 10px;
                 margin-bottom: 4px;
-
-                .bento-chapter {
-                  font-size: 11px;
-                  font-weight: 700;
-                  text-transform: uppercase;
-                  letter-spacing: 0.9px;
-                  color: #4f46e5;
-                }
 
                 .position-badge {
                   font-size: 11px;
@@ -650,7 +478,7 @@
               }
 
               .bento-company-name {
-                margin: 0 0 2px;
+                margin: 0;
                 font-size: 20px;
                 font-weight: 700;
                 color: #0f172a;
@@ -689,8 +517,8 @@
               font-size: 12px;
               font-weight: 600;
               color: #475569;
-              background: #f8fafc;
-              border: 1px solid #e2e8f0;
+              background: #ffffff;
+              border: 1px solid #cbd5e1;
               padding: 4px 10px;
               border-radius: 6px;
 
@@ -707,11 +535,13 @@
           display: grid;
           grid-template-columns: 1.35fr 1fr;
           gap: 20px;
+          padding: 22px 26px 24px;
           align-items: stretch;
 
           @media (max-width: 768px) {
             grid-template-columns: 1fr;
             gap: 16px;
+            padding: 18px;
           }
 
           .bento-contributions-pane {
@@ -961,10 +791,8 @@
           border-color: rgba(129, 140, 248, 0.45);
         }
 
-        .chapter-icon-mini {
-          background: #0b0f19;
-          border-color: rgba(255, 255, 255, 0.1);
-          color: #94a3b8;
+        .chapter-dot-indicator {
+          background: rgba(255, 255, 255, 0.25);
         }
 
         .chapter-text-mini {
@@ -977,10 +805,8 @@
         }
 
         &.active {
-          .chapter-icon-mini {
-            background: #4f46e5;
-            border-color: #4f46e5;
-            color: #ffffff;
+          .chapter-dot-indicator {
+            background: #818cf8;
           }
 
           .chapter-text-mini {
@@ -1017,6 +843,16 @@
       .sidebar-resume-actions {
         border-top-color: rgba(255, 255, 255, 0.08);
 
+        .sidebar-resume-btn.primary {
+          background: #4f46e5;
+          border-color: #4f46e5;
+
+          &:hover {
+            background: #4338ca;
+            border-color: #4338ca;
+          }
+        }
+
         .sidebar-resume-btn.secondary {
           background: #0b0f19;
           border-color: rgba(255, 255, 255, 0.14);
@@ -1036,136 +872,32 @@
       border-color: rgba(255, 255, 255, 0.08);
 
       &.is-active {
-        background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
-        border-color: #8b5cf6;
+        background: #162033;
+        border: 1.5px solid rgba(148, 163, 184, 0.45);
+        border-left: 4px solid #818cf8;
 
         .bento-card-header {
-          border-bottom-color: rgba(255, 255, 255, 0.16);
-
-          .bento-company-block {
-            .bento-icon-box {
-              background: rgba(255, 255, 255, 0.16);
-              border-color: rgba(255, 255, 255, 0.28);
-              color: #ffffff;
-            }
-
-            .bento-title-group {
-              .bento-kicker-row .bento-chapter {
-                color: #e0e7ff;
-              }
-              .bento-company-name {
-                color: #ffffff;
-              }
-              .bento-role-title {
-                color: #e0e7ff;
-              }
-            }
-          }
-
-          .bento-meta-pills .meta-pill {
-            background: rgba(255, 255, 255, 0.14);
-            border-color: rgba(255, 255, 255, 0.22);
-            color: #ffffff;
-
-            svg {
-              color: #e0e7ff;
-            }
-          }
+          background: rgba(99, 102, 241, 0.14);
+          border-bottom-color: rgba(129, 140, 248, 0.25);
         }
 
-        .bento-card-grid {
-          .bento-contributions-pane {
-            .pane-label {
-              color: #e0e7ff;
-
-              svg {
-                color: #ffffff;
-              }
-            }
-
-            .responsibilities-list li {
-              color: rgba(255, 255, 255, 0.92);
-
-              span {
-                color: rgba(255, 255, 255, 0.92);
-
-                .tech-highlight {
-                  color: #ffffff;
-                }
-              }
-            }
-
-            .timeline-project-cta .btn-open-projects-modal {
-              background: rgba(255, 255, 255, 0.14);
-              border-color: rgba(255, 255, 255, 0.28);
-
-              .cta-left .cta-titles {
-                .main-title {
-                  color: #ffffff;
-                }
-                .sub-title {
-                  color: #e0e7ff;
-                }
-              }
-            }
-          }
-
-          .bento-focus-pane {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.22);
-
-            .focus-eyebrow {
-              color: #e0e7ff;
-            }
-
-            .focus-summary-box {
-              .focus-heading {
-                color: #ffffff;
-              }
-              .focus-desc {
-                color: rgba(255, 255, 255, 0.88);
-              }
-            }
-
-            .focus-tech-block {
-              border-top-color: rgba(255, 255, 255, 0.18);
-
-              .tech-tags-list .timeline-tech-tag {
-                background: rgba(255, 255, 255, 0.16);
-                border-color: rgba(255, 255, 255, 0.25);
-                color: #ffffff;
-
-                &:hover {
-                  background: #ffffff;
-                  color: #4f46e5;
-                  border-color: #ffffff;
-                }
-              }
-            }
-          }
+        .bento-focus-pane {
+          background: #0b0f19;
+          border-color: rgba(148, 163, 184, 0.22);
         }
       }
 
       &.is-inactive {
-        background: #0f1626;
+        background: #0d1322;
       }
 
       .bento-card-header {
-        border-bottom-color: rgba(255, 255, 255, 0.08);
+        background: rgba(99, 102, 241, 0.08);
+        border-bottom: 1.5px solid rgba(129, 140, 248, 0.18);
 
         .bento-company-block {
-          .bento-icon-box {
-            background: rgba(99, 102, 241, 0.16);
-            border-color: rgba(129, 140, 248, 0.35);
-            color: #818cf8;
-          }
-
           .bento-title-group {
             .bento-kicker-row {
-              .bento-chapter {
-                color: #818cf8;
-              }
-
               .position-badge.full-time {
                 background: rgba(56, 189, 248, 0.16);
                 color: #7dd3fc;

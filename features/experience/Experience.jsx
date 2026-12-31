@@ -11,14 +11,11 @@
 
   function ExperienceBentoCard({
     exp,
-    index,
     isActive,
     cardRef,
     onSelect,
     onOpenProjects,
   }) {
-    const formatNum = (num) => String(num + 1).padStart(2, "0");
-
     return (
       <div ref={cardRef} className="stack-card-slot">
         <motion.article
@@ -38,17 +35,13 @@
           {/* Bento Card Header */}
           <div className="bento-card-header">
             <div className="bento-company-block">
-              <div className="bento-icon-box">
-                <IconComponent icon={exp.icon} />
-              </div>
               <div className="bento-title-group">
                 <div className="bento-kicker-row">
-                  <span className="bento-chapter">Chapter {formatNum(index)}</span>
+                  <h3 className="bento-company-name">{exp.company}</h3>
                   <span className={`position-badge ${exp.type}`}>
                     {exp.type === "full-time" ? "Full-Time" : "Internship"}
                   </span>
                 </div>
-                <h3 className="bento-company-name">{exp.company}</h3>
                 <p className="bento-role-title">{exp.position}</p>
               </div>
             </div>
@@ -396,7 +389,7 @@
                   Building Scalable Web &amp; UI Systems
                 </h3>
                 <p className="sidebar-copy">
-                  Scroll to stack through each chapter of my frontend &amp; UI/UX engineering journey.
+                  Scroll to explore each role in my frontend &amp; UI/UX engineering journey.
                 </p>
 
                 <div className="sidebar-progress-bar">
@@ -406,7 +399,7 @@
                   />
                 </div>
 
-                <nav className="sidebar-chapters" aria-label="Experience chapters">
+                <nav className="sidebar-chapters" aria-label="Experience roles">
                   {experiences.map((exp, index) => {
                     const isActive = activeIndex === index;
                     return (
@@ -423,9 +416,7 @@
                             transition={{ type: "spring", stiffness: 360, damping: 30 }}
                           />
                         )}
-                        <span className="chapter-icon-mini">
-                          <IconComponent icon={exp.icon} />
-                        </span>
+                        <span className="chapter-dot-indicator" aria-hidden="true" />
                         <div className="chapter-text-mini">
                           <span className="chapter-name">{exp.company}</span>
                           <span className="chapter-date">{exp.period}</span>
