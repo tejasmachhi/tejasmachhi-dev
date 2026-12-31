@@ -50,12 +50,12 @@ export const projects = [
   },
   {
     id: 5,
-    title: "Hupp Tech",
-    slug: "hupp-tech",
+    title: "Stark Tech",
+    slug: "stark-tech",
     description: "Technology company landing page with modern design and user experience",
     tech: ["HTML", "CSS", "jQuery", "UI/UX Design"],
-    image: "/assets/img/banners/hupp-tech-banner.png",
-    liveLink: "https://hupp-tech.example.com",
+    image: "/assets/img/banners/stark-tech-banner.png",
+    liveLink: "https://stark-tech-omega.vercel.app/",
     githubLink: "https://github.com/tejasmachhi/hupp-tech"
   },
   {
